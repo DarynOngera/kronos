@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from archive.search import main, search
+from core.retrieval import retrieve
 
 
 class SearchTests(unittest.TestCase):
@@ -86,6 +87,32 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(self.ids("CVE-2024-nope"), [])
         self.assertEqual(self.ids("T1059.01"), [])
         self.assertEqual(self.ids("   "), [])
+
+    def test_retrieval_extracts_embedded_and_multiple_identifiers_first(self):
+        trace = retrieve("Compare CVE-2024-12345 with CWE-89 for SQL injection", db_path=self.db)
+        self.assertEqual([item.doc_id for item in trace.results[:2]],
+                         ["CVE-2024-12345", "CWE-89"])
+        self.assertEqual([item.method for item in trace.results[:2]], ["identifier", "identifier"])
+        self.assertEqual([item.matched_query for item in trace.results[:2]],
+                         ["CVE-2024-12345", "CWE-89"])
+
+    def test_absent_embedded_identifier_does_not_fabricate_result(self):
+        trace = retrieve("Explain CVE-2024-99999", db_path=self.db)
+        self.assertEqual(trace.results, [])
+
+    def test_retrieval_deduplicates_repeated_identifier(self):
+        trace = retrieve("CVE-2024-12345 and CVE-2024-12345", db_path=self.db)
+        self.assertEqual([item.doc_id for item in trace.results], ["CVE-2024-12345"])
+
+    def test_identifier_match_coexists_with_keyword_matches(self):
+        trace = retrieve("CWE-89 SQL injection", db_path=self.db)
+        self.assertEqual(trace.results[0].doc_id, "CWE-89")
+        self.assertTrue(any(item.doc_id == "CVE-2024-12345" for item in trace.results))
+
+    def test_missing_index_fails_with_setup_guidance(self):
+        missing = Path(self.temp.name) / "missing.db"
+        with self.assertRaisesRegex(FileNotFoundError, "archive/build_index.py"):
+            retrieve("CWE-89", db_path=missing)
 
     def test_explicit_phrase_mode_and_provenance(self):
         kind, rows = search("WebSocket security", source="owasp", phrase=True, db_path=self.db)

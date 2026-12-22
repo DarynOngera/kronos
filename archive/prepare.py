@@ -1,8 +1,10 @@
 import gzip
 import hashlib
 import json
+import os
 import shutil
 import stat
+import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 from datetime import datetime, timezone
@@ -37,6 +39,7 @@ def digest(path):
     return h.hexdigest()
 
 def record(source, output, kind):
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "source_archive": str(source.relative_to(ROOT)),
         "derived_file": str(output.relative_to(ROOT)),
@@ -44,6 +47,16 @@ def record(source, output, kind):
         "sha256": digest(output),
         "derived_at": datetime.now(timezone.utc).isoformat(),
     }
+    if MANIFEST.exists():
+        for line in MANIFEST.read_text(encoding="utf-8").splitlines():
+            try:
+                existing = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if (existing.get("source_archive") == entry["source_archive"] and
+                    existing.get("derived_file") == entry["derived_file"] and
+                    existing.get("sha256") == entry["sha256"]):
+                return
     with MANIFEST.open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry) + "\n")
 
@@ -58,8 +71,8 @@ def extract_gzip(source, destination):
                 raise ValueError("Decompressed file exceeds size limit")
             dst.write(chunk)
 
-    record(source, destination, "decompressed")
-    print(f"  Extracted: {destination.relative_to(ROOT)} ({total:,} bytes)")
+    print(f"  Extracted gzip payload ({total:,} bytes)")
+    return [destination]
 
 def safe_zip_path(name):
     if "\\" in name or "\x00" in name:
@@ -120,7 +133,8 @@ def extract_zip(source, destination):
             if written != item.file_size:
                 raise ValueError(f"Size mismatch: {item.filename}")
 
-            record(source, target, "extracted")
+    return [destination.joinpath(*relative.parts) for relative in seen
+            if not destination.joinpath(*relative.parts).is_dir()]
 
     print(f"  Extracted {len(seen)} entries ({total:,} bytes)")
 
@@ -135,16 +149,45 @@ def main():
         print(f"\n[{category}/{filename}]")
         print(f"  Source SHA256: {digest(source)}")
 
-        if destination.exists():
-            print("  Skipped: staging destination already exists")
-            continue
+        marker = destination / ".kronos-complete.json"
+        if marker.is_file():
+            try:
+                complete = json.loads(marker.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                complete = {}
+            if complete.get("source_sha256") == digest(source):
+                print("  Skipped: completed staging destination already exists")
+                continue
 
-        if kind == "gzip":
-            output = destination / filename.removesuffix(".gz")
-            extract_gzip(source, output)
-        else:
-            extract_zip(source, destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=f".{snapshot}.", dir=destination.parent) as temp_name:
+            temporary_root = Path(temp_name)
+            payload = temporary_root / "payload"
+            if kind == "gzip":
+                output = payload / filename.removesuffix(".gz")
+                outputs = extract_gzip(source, output)
+            else:
+                outputs = extract_zip(source, payload)
 
+            backup = temporary_root / "previous"
+            if destination.exists():
+                destination.rename(backup)
+            try:
+                payload.rename(destination)
+            except Exception:
+                if backup.exists() and not destination.exists():
+                    backup.rename(destination)
+                raise
+            if backup.exists():
+                shutil.rmtree(backup)
+
+        final_outputs = [destination / path.relative_to(payload) for path in outputs]
+        for output in final_outputs:
+            record(source, output, "decompressed" if kind == "gzip" else "extracted")
+        marker_tmp = destination / ".kronos-complete.json.tmp"
+        marker_tmp.write_text(json.dumps({"source_sha256": digest(source), "kind": kind}) + "\n",
+                              encoding="utf-8")
+        os.replace(marker_tmp, destination / ".kronos-complete.json")
         print("  PASS")
 
 if __name__ == "__main__":

@@ -2,11 +2,17 @@
 
 from dataclasses import asdict, dataclass
 from collections import Counter
+from pathlib import Path
 import re
 import sqlite3
 from contextlib import closing
 
 from archive.search import DB, IDENTIFIER_PATTERN, search as sqlite_search
+
+EMBEDDED_ID = re.compile(
+    r"\b(?:CVE-\d{4}-\d+|CWE-\d+|T\d{4}(?:\.\d{3})?|[CGSME]\d{4})\b",
+    re.I,
+)
 
 
 @dataclass(frozen=True)
@@ -126,6 +132,11 @@ def _matches(query, source, domain, phrase, include_historical, db_path):
 def retrieve(query, *, source=None, domain=None, limit=10, phrase=False,
              include_historical=False, db_path=DB, expand=True):
     """Retrieve documents with explicit expansion/fallback trace metadata."""
+    if not Path(db_path).is_file():
+        raise FileNotFoundError(
+            f"KRONOS search index not found: {db_path}. Prepare the archive and run "
+            "`python3 archive/build_index.py`; see the README archive setup instructions."
+        )
     if not query or not query.strip():
         return RetrievalTrace(query or "", query or "", [], False, source, domain,
                               include_historical, [])
@@ -134,12 +145,23 @@ def retrieve(query, *, source=None, domain=None, limit=10, phrase=False,
 
     original_query = query.strip()
     processed_query = _process_query(original_query)
-    primary = _matches(processed_query, source, domain, phrase, include_historical, db_path)
     selected = []
     seen = set()
+    identifiers = list(dict.fromkeys(match.group(0).upper()
+                                    for match in EMBEDDED_ID.finditer(processed_query)))
+    for identifier in identifiers:
+        for row in _matches(identifier, source, domain, False, include_historical, db_path):
+            item = _convert(row, len(selected) + 1, identifier, "identifier")
+            if domain and item.domain != domain:
+                continue
+            if _key(item) not in seen:
+                seen.add(_key(item))
+                selected.append(item)
+
+    primary = ([] if IDENTIFIER_PATTERN.fullmatch(processed_query) else
+               _matches(processed_query, source, domain, phrase, include_historical, db_path))
     for row in primary:
-        item = _convert(row, len(selected) + 1, processed_query,
-                        "identifier" if IDENTIFIER_PATTERN.fullmatch(processed_query) else "bm25")
+        item = _convert(row, len(selected) + 1, processed_query, "bm25")
         if domain and item.domain != domain:
             continue
         if _key(item) not in seen:
@@ -163,7 +185,7 @@ def retrieve(query, *, source=None, domain=None, limit=10, phrase=False,
             break
 
     fallback = False
-    if not selected and not IDENTIFIER_PATTERN.fullmatch(processed_query):
+    if not selected and not identifiers:
         fallback = True
         terms = re.findall(r"[\w]+", processed_query, flags=re.UNICODE)
         terms = sorted({term for term in terms if len(term) >= 4}, key=lambda term: (-len(term), term.casefold()))
@@ -193,6 +215,34 @@ def retrieve(query, *, source=None, domain=None, limit=10, phrase=False,
                                          if item.method == "expansion"))
     return RetrievalTrace(original_query, processed_query, used_expansions, fallback, source, domain,
                           include_historical, selected)
+
+
+def merge_retrieval_traces(query, traces, *, limit=20):
+    """Merge independently retrieved queries without losing per-result provenance."""
+    if not 1 <= limit <= 100:
+        raise ValueError("Limit must be between 1 and 100")
+    selected, seen = [], set()
+    for trace in traces:
+        for result in trace.results:
+            key = _key(result)
+            if key in seen:
+                continue
+            seen.add(key)
+            selected.append(result)
+            if len(selected) >= limit:
+                break
+        if len(selected) >= limit:
+            break
+    return RetrievalTrace(
+        query="; ".join(query), processed_query="; ".join(query),
+        expanded_queries=list(dict.fromkeys(q for trace in traces
+                                            for q in trace.expanded_queries)),
+        fallback_used=any(trace.fallback_used for trace in traces),
+        source_filter=None, domain_filter=None,
+        include_historical=any(trace.include_historical for trace in traces),
+        results=[SearchResult(**{**item.as_dict(), "rank": rank})
+                 for rank, item in enumerate(selected, 1)],
+    )
 
 
 def load_document(result, db_path=DB):

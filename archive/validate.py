@@ -56,20 +56,23 @@ def check(name, function, *args):
     try:
         function(*args)
         print("  RESULT: PASS")
+        return True
     except Exception as error:
         print(f"  RESULT: FAIL — {error}")
+        return False
 
-check("NVD Recent", validate_gzip_json,
-      latest("nvd", "nvd-recent.json.gz"))
+def main():
+    checks = [
+        ("NVD Recent", lambda: validate_gzip_json(latest("nvd", "nvd-recent.json.gz"))),
+        ("NVD Modified", lambda: validate_gzip_json(latest("nvd", "nvd-modified.json.gz"))),
+        ("MITRE CWE", lambda: validate_zip(latest("cwe", "cwe-latest.xml.zip"), True)),
+        ("MITRE ATT&CK", lambda: validate_zip(latest("attack", "attack-stix-v20.1.zip"))),
+        ("OWASP", lambda: validate_zip(latest("owasp", "owasp-cheatsheets.zip"))),
+    ]
+    results = [check(name, function) for name, function in checks]
+    if not all(results):
+        raise SystemExit(1)
 
-check("NVD Modified", validate_gzip_json,
-      latest("nvd", "nvd-modified.json.gz"))
 
-check("MITRE CWE", validate_zip,
-      latest("cwe", "cwe-latest.xml.zip"), True)
-
-check("MITRE ATT&CK", validate_zip,
-      latest("attack", "attack-stix-v20.1.zip"))
-
-check("OWASP", validate_zip,
-      latest("owasp", "owasp-cheatsheets.zip"))
+if __name__ == "__main__":
+    main()

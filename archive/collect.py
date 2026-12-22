@@ -93,7 +93,7 @@ def main():
         return
 
     if args.all:
-        selected = sources.items()
+        selected = list(sources.items())
     elif args.source:
         if args.source not in sources:
             parser.error(f"Unknown source: {args.source}")
@@ -111,7 +111,7 @@ def main():
             print(f"FAILED: {source_id}: {error}")
 
     print("\nCollection summary")
-    print(f"Successful: {len(list(selected)) - len(failures) if isinstance(selected, list) else 'see output'}")
+    print(f"Successful: {len(selected) - len(failures)}")
     print(f"Failed: {len(failures)}")
 
     for source_id, error in failures:

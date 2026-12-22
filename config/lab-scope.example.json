@@ -1,0 +1,15 @@
+{
+  "assessment_id": "local-lab-assessment",
+  "assessment_name": "Local Vulnerable Lab",
+  "authorization": "AUTHORIZED",
+  "targets": ["127.0.0.1", "::1", "localhost"],
+  "excluded_targets": [],
+  "allowed_domains": ["localhost"],
+  "allowed_networks": ["127.0.0.0/8", "::1/128"],
+  "allowed_protocols": ["http", "https"],
+  "allowed_ports": [80, 443, 8000, 8080, 8443],
+  "active_testing_enabled": false,
+  "approval_policy": "permissive_low_impact",
+  "max_concurrent": 1,
+  "rate_limit_per_minute": 12
+}

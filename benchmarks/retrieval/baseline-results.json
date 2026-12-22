@@ -1,0 +1,2807 @@
+{
+  "benchmark": "KRONOS SQLite FTS5 retrieval baseline",
+  "cutoff": 10,
+  "dataset_sha256": "0ccdee8aa630ff7c9e546c415cf5cd6341f69928e5bb826546c70f76e08498c4",
+  "corpus_counts": {
+    "documents": 43044,
+    "identifiers": 49604
+  },
+  "metrics": {
+    "evaluated_queries": 38,
+    "coverage_missing_queries": 2,
+    "recall_at_5": 0.6447368421052632,
+    "recall_at_10": 0.6973684210526315,
+    "mrr": 0.5848997493734336,
+    "precision_at_5": 0.14210526315789473,
+    "exact_identifier_accuracy": 1.0,
+    "exact_identifier_queries": 12,
+    "exact_identifier_correct": 12
+  },
+  "coverage_cases": [
+    {
+      "query_id": "cve_2021_44228",
+      "query": "CVE-2021-44228",
+      "reason": "labelled absent from archived corpus"
+    },
+    {
+      "query_id": "cve_2021_45046",
+      "query": "CVE-2021-45046",
+      "reason": "labelled absent from archived corpus"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "cve_2003_20002",
+      "query": "CVE-2003-20002",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "CVE-2003-20002"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CVE-2003-20002"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CVE-2003-20002",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2003-20002",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "CVE-2003-20002": []
+      }
+    },
+    {
+      "query_id": "cve_2016_2183",
+      "query": "CVE-2016-2183",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "CVE-2016-2183"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CVE-2016-2183"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CVE-2016-2183",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2016-2183",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "CVE-2016-2183": []
+      }
+    },
+    {
+      "query_id": "cwe_89",
+      "query": "CWE-89",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "CWE-89"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CWE-89"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CWE-89",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Special Elements used in an SQL Command",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "CWE-89": [
+          "cwe-89"
+        ]
+      }
+    },
+    {
+      "query_id": "cwe_502",
+      "query": "CWE-502",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "CWE-502"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CWE-502"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CWE-502",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Deserialization of Untrusted Data",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "CWE-502": [
+          "cwe-502"
+        ]
+      }
+    },
+    {
+      "query_id": "cwe_611",
+      "query": "CWE-611",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "CWE-611"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CWE-611"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CWE-611",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Restriction of XML External Entity Reference",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "CWE-611": [
+          "cwe-611"
+        ]
+      }
+    },
+    {
+      "query_id": "t1059",
+      "query": "T1059",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Command and Scripting Interpreter",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830": []
+      }
+    },
+    {
+      "query_id": "t1059_001",
+      "query": "T1059.001",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "PowerShell",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736": [
+          "001",
+          "t1059"
+        ]
+      }
+    },
+    {
+      "query_id": "t1566",
+      "query": "T1566",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Phishing",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b": [
+          "t1566"
+        ]
+      }
+    },
+    {
+      "query_id": "t1190",
+      "query": "T1190",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Exploit Public-Facing Application",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c": [
+          "t1190"
+        ]
+      }
+    },
+    {
+      "query_id": "t1078",
+      "query": "T1078",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Valid Accounts",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--b17a1a56-e99c-403c-8948-561df0cffe81": [
+          "t1078"
+        ]
+      }
+    },
+    {
+      "query_id": "t1204",
+      "query": "T1204",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "User Execution",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5": []
+      }
+    },
+    {
+      "query_id": "cwe_330",
+      "query": "CWE-330",
+      "category": "exact_identifier",
+      "exact_identifier": true,
+      "expected_doc_ids": [
+        "CWE-330"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CWE-330"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CWE-330",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Use of Insufficiently Random Values",
+          "score": -0.0
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "CWE-330": [
+          "cwe-330"
+        ]
+      }
+    },
+    {
+      "query_id": "sql injection prevention",
+      "query": "SQL injection prevention",
+      "category": "concept",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "SQL_Injection_Prevention_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "Injection_Prevention_Cheat_Sheet",
+        "SQL_Injection_Prevention_Cheat_Sheet",
+        "Java_Security_Cheat_Sheet",
+        "Query_Parameterization_Cheat_Sheet",
+        "Server_Side_Template_Injection_Prevention_Cheat_Sheet",
+        "LDAP_Injection_Prevention_Cheat_Sheet",
+        "CWE-89",
+        "Laravel_Cheat_Sheet",
+        "Secure_Application_Development_Cheat_Sheet",
+        "Secure_Code_Review_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "Injection_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Injection Prevention - OWASP Cheat Sheet Series",
+          "score": -18.376354549095584
+        },
+        {
+          "doc_id": "SQL_Injection_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "SQL Injection Prevention - OWASP Cheat Sheet Series",
+          "score": -15.605480719916923
+        },
+        {
+          "doc_id": "Java_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Java Security - OWASP Cheat Sheet Series",
+          "score": -13.957327971829587
+        },
+        {
+          "doc_id": "Query_Parameterization_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Query Parameterization - OWASP Cheat Sheet Series",
+          "score": -11.744611165947827
+        },
+        {
+          "doc_id": "Server_Side_Template_Injection_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Server Side Template Injection Prevention - OWASP Cheat Sheet Series",
+          "score": -10.203454944520354
+        },
+        {
+          "doc_id": "LDAP_Injection_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "LDAP Injection Prevention - OWASP Cheat Sheet Series",
+          "score": -9.493941168577908
+        },
+        {
+          "doc_id": "CWE-89",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Special Elements used in an SQL Command",
+          "score": -8.902279653141358
+        },
+        {
+          "doc_id": "Laravel_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Laravel - OWASP Cheat Sheet Series",
+          "score": -7.363268860858821
+        },
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -6.526114395791856
+        },
+        {
+          "doc_id": "Secure_Code_Review_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Code Review - OWASP Cheat Sheet Series",
+          "score": -6.084105486730836
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.5,
+      "first_relevant_rank": 2,
+      "query_terms_absent_from_expected_documents": {
+        "SQL_Injection_Prevention_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "parameterized database query",
+      "query": "parameterized database query",
+      "category": "remediation",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Query_Parameterization_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "SQL_Injection_Prevention_Cheat_Sheet",
+        "Query_Parameterization_Cheat_Sheet",
+        "CWE-643",
+        "CWE-566",
+        "CWE-652",
+        "Injection_Prevention_Cheat_Sheet",
+        "GraphQL_Cheat_Sheet",
+        "CWE-89",
+        "LDAP_Injection_Prevention_Cheat_Sheet",
+        "Logging_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "SQL_Injection_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "SQL Injection Prevention - OWASP Cheat Sheet Series",
+          "score": -13.784613815058425
+        },
+        {
+          "doc_id": "Query_Parameterization_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Query Parameterization - OWASP Cheat Sheet Series",
+          "score": -12.775423274726002
+        },
+        {
+          "doc_id": "CWE-643",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Data within XPath Expressions",
+          "score": -11.280577564173798
+        },
+        {
+          "doc_id": "CWE-566",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Authorization Bypass Through User-Controlled SQL Primary Key",
+          "score": -10.555437910242038
+        },
+        {
+          "doc_id": "CWE-652",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Data within XQuery Expressions",
+          "score": -10.52784372468106
+        },
+        {
+          "doc_id": "Injection_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Injection Prevention - OWASP Cheat Sheet Series",
+          "score": -9.850653290498938
+        },
+        {
+          "doc_id": "GraphQL_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "GraphQL - OWASP Cheat Sheet Series",
+          "score": -5.690326619156682
+        },
+        {
+          "doc_id": "CWE-89",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Special Elements used in an SQL Command",
+          "score": -5.006272442182565
+        },
+        {
+          "doc_id": "LDAP_Injection_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "LDAP Injection Prevention - OWASP Cheat Sheet Series",
+          "score": -4.589719510638466
+        },
+        {
+          "doc_id": "Logging_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Logging - OWASP Cheat Sheet Series",
+          "score": -2.8496863135234087
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.5,
+      "first_relevant_rank": 2,
+      "query_terms_absent_from_expected_documents": {
+        "Query_Parameterization_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "prepared statements protect against sql injection",
+      "query": "prepared statements protect against SQL injection",
+      "category": "synonym",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "SQL_Injection_Prevention_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "Secure_Application_Development_Cheat_Sheet",
+        "Ruby_on_Rails_Cheat_Sheet",
+        "Symfony_Cheat_Sheet",
+        "gRPC_Security_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -7.575060344333454
+        },
+        {
+          "doc_id": "Ruby_on_Rails_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Ruby on Rails - OWASP Cheat Sheet Series",
+          "score": -5.556260282234147
+        },
+        {
+          "doc_id": "Symfony_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Symfony - OWASP Cheat Sheet Series",
+          "score": -5.283855109739268
+        },
+        {
+          "doc_id": "gRPC_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "gRPC Security - OWASP Cheat Sheet Series",
+          "score": -4.545884780504949
+        }
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "SQL_Injection_Prevention_Cheat_Sheet": [
+          "protect"
+        ]
+      }
+    },
+    {
+      "query_id": "cross site scripting output encoding",
+      "query": "cross site scripting output encoding",
+      "category": "concept",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Cross_Site_Scripting_Prevention_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CVE-2026-63361",
+        "CVE-2026-128665",
+        "CVE-2026-62944",
+        "CVE-2026-137676",
+        "CVE-2026-146673",
+        "CVE-2026-149807",
+        "Cross_Site_Scripting_Prevention_Cheat_Sheet",
+        "CWE-81",
+        "CWE-79",
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CVE-2026-63361",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-63361",
+          "score": -24.6882041863432
+        },
+        {
+          "doc_id": "CVE-2026-128665",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-128665",
+          "score": -19.887453354638907
+        },
+        {
+          "doc_id": "CVE-2026-62944",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-62944",
+          "score": -18.582585151811546
+        },
+        {
+          "doc_id": "CVE-2026-137676",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-137676",
+          "score": -17.605174343116275
+        },
+        {
+          "doc_id": "CVE-2026-146673",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-146673",
+          "score": -15.461200291597319
+        },
+        {
+          "doc_id": "CVE-2026-149807",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-149807",
+          "score": -15.461200291597319
+        },
+        {
+          "doc_id": "Cross_Site_Scripting_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Cross Site Scripting Prevention - OWASP Cheat Sheet Series",
+          "score": -14.742764792808956
+        },
+        {
+          "doc_id": "CWE-81",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Script in an Error Message Web Page",
+          "score": -13.975136259894882
+        },
+        {
+          "doc_id": "CWE-79",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Input During Web Page Generation",
+          "score": -12.493762451762041
+        },
+        {
+          "doc_id": "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1",
+          "source": "mitre-attack",
+          "type": "attack-course-of-action",
+          "domain": "enterprise-attack",
+          "title": "Application Developer Guidance",
+          "score": -10.143591060504198
+        }
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.14285714285714285,
+      "first_relevant_rank": 7,
+      "query_terms_absent_from_expected_documents": {
+        "Cross_Site_Scripting_Prevention_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "prevent browser script injection",
+      "query": "prevent browser script injection",
+      "category": "synonym",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Cross_Site_Scripting_Prevention_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CWE-82",
+        "Browser_Extension_Vulnerabilities_Cheat_Sheet",
+        "DOM_Clobbering_Prevention_Cheat_Sheet",
+        "CWE-83",
+        "CWE-81",
+        "CWE-80",
+        "Third_Party_Javascript_Management_Cheat_Sheet",
+        "XSS_Filter_Evasion_Cheat_Sheet",
+        "CWE-84",
+        "CWE-85"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CWE-82",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Script in Attributes of IMG Tags in a Web Page",
+          "score": -11.147516799711253
+        },
+        {
+          "doc_id": "Browser_Extension_Vulnerabilities_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Browser Extension Vulnerabilities - OWASP Cheat Sheet Series",
+          "score": -9.653106264218243
+        },
+        {
+          "doc_id": "DOM_Clobbering_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "DOM Clobbering Prevention - OWASP Cheat Sheet Series",
+          "score": -9.27273919224818
+        },
+        {
+          "doc_id": "CWE-83",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Script in Attributes in a Web Page",
+          "score": -8.617195266721678
+        },
+        {
+          "doc_id": "CWE-81",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Script in an Error Message Web Page",
+          "score": -8.486178940268436
+        },
+        {
+          "doc_id": "CWE-80",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Script-Related HTML Tags in a Web Page",
+          "score": -8.257484350233252
+        },
+        {
+          "doc_id": "Third_Party_Javascript_Management_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Third Party Javascript Management - OWASP Cheat Sheet Series",
+          "score": -6.734053151928234
+        },
+        {
+          "doc_id": "XSS_Filter_Evasion_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "XSS Filter Evasion - OWASP Cheat Sheet Series",
+          "score": -6.188083857558973
+        },
+        {
+          "doc_id": "CWE-84",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Encoded URI Schemes in a Web Page",
+          "score": -5.912409502092752
+        },
+        {
+          "doc_id": "CWE-85",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Doubled Character XSS Manipulations",
+          "score": -5.882842436378182
+        }
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "Cross_Site_Scripting_Prevention_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "websocket origin validation",
+      "query": "WebSocket origin validation",
+      "category": "cross_source",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "WebSocket_Security_Cheat_Sheet",
+        "CWE-1385"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CVE-2026-123726",
+        "CVE-2026-123725",
+        "CWE-1385",
+        "CVE-2026-123727",
+        "CVE-2026-154378",
+        "WebSocket_Security_Cheat_Sheet",
+        "CVE-2026-135469",
+        "CVE-2026-77359",
+        "HTML5_Security_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CVE-2026-123726",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-123726",
+          "score": -21.962779247433208
+        },
+        {
+          "doc_id": "CVE-2026-123725",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-123725",
+          "score": -21.684576571107463
+        },
+        {
+          "doc_id": "CWE-1385",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Missing Origin Validation in WebSockets",
+          "score": -20.225578316549175
+        },
+        {
+          "doc_id": "CVE-2026-123727",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-123727",
+          "score": -18.8895876609551
+        },
+        {
+          "doc_id": "CVE-2026-154378",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-154378",
+          "score": -18.577661807271987
+        },
+        {
+          "doc_id": "WebSocket_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "WebSocket Security - OWASP Cheat Sheet Series",
+          "score": -16.730140121597177
+        },
+        {
+          "doc_id": "CVE-2026-135469",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-135469",
+          "score": -15.034056644627512
+        },
+        {
+          "doc_id": "CVE-2026-77359",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-77359",
+          "score": -12.845736907350751
+        },
+        {
+          "doc_id": "HTML5_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "HTML5 Security - OWASP Cheat Sheet Series",
+          "score": -6.533525010033244
+        }
+      ],
+      "recall_at_5": 0.5,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.3333333333333333,
+      "first_relevant_rank": 3,
+      "query_terms_absent_from_expected_documents": {
+        "WebSocket_Security_Cheat_Sheet": [],
+        "CWE-1385": []
+      }
+    },
+    {
+      "query_id": "server side request forgery defenses",
+      "query": "server side request forgery defenses",
+      "category": "remediation",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Server_Side_Request_Forgery_Prevention_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet",
+        "Server_Side_Request_Forgery_Prevention_Cheat_Sheet",
+        "Secure_Application_Development_Cheat_Sheet",
+        "Nodejs_Security_Cheat_Sheet",
+        "Session_Management_Cheat_Sheet",
+        "Logging_Vocabulary_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Cross-Site Request Forgery Prevention - OWASP Cheat Sheet Series",
+          "score": -11.186032404113616
+        },
+        {
+          "doc_id": "Server_Side_Request_Forgery_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Server Side Request Forgery Prevention - OWASP Cheat Sheet Series",
+          "score": -9.328249935969671
+        },
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -5.293713041660888
+        },
+        {
+          "doc_id": "Nodejs_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Nodejs Security - OWASP Cheat Sheet Series",
+          "score": -4.144359926612205
+        },
+        {
+          "doc_id": "Session_Management_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Session Management - OWASP Cheat Sheet Series",
+          "score": -3.7861680090344176
+        },
+        {
+          "doc_id": "Logging_Vocabulary_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Logging Vocabulary - OWASP Cheat Sheet Series",
+          "score": -3.07853769392714
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.5,
+      "first_relevant_rank": 2,
+      "query_terms_absent_from_expected_documents": {
+        "Server_Side_Request_Forgery_Prevention_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "untrusted object deserialization risks",
+      "query": "untrusted object deserialization risks",
+      "category": "cross_source",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Deserialization_Cheat_Sheet",
+        "CWE-502"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "Deserialization_Cheat_Sheet",
+        "NoSQL_Security_Cheat_Sheet",
+        "Secure_Application_Development_Cheat_Sheet",
+        "DotNet_Security_Cheat_Sheet",
+        "Secure_Code_Review_Cheat_Sheet",
+        "XML_External_Entity_Prevention_Cheat_Sheet",
+        "Logging_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "Deserialization_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Deserialization - OWASP Cheat Sheet Series",
+          "score": -13.519563384101026
+        },
+        {
+          "doc_id": "NoSQL_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "NoSQL Security - OWASP Cheat Sheet Series",
+          "score": -7.956739923209503
+        },
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -4.9461338244098165
+        },
+        {
+          "doc_id": "DotNet_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "DotNet Security - OWASP Cheat Sheet Series",
+          "score": -3.81202746061886
+        },
+        {
+          "doc_id": "Secure_Code_Review_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Code Review - OWASP Cheat Sheet Series",
+          "score": -3.0609893622849755
+        },
+        {
+          "doc_id": "XML_External_Entity_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "XML External Entity Prevention - OWASP Cheat Sheet Series",
+          "score": -2.9417231218659996
+        },
+        {
+          "doc_id": "Logging_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Logging - OWASP Cheat Sheet Series",
+          "score": -1.656058542876716
+        }
+      ],
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "Deserialization_Cheat_Sheet": [],
+        "CWE-502": [
+          "risks"
+        ]
+      }
+    },
+    {
+      "query_id": "xml external entity prevention",
+      "query": "XML external entity prevention",
+      "category": "cross_source",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "XML_External_Entity_Prevention_Cheat_Sheet",
+        "CWE-611"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "XML_External_Entity_Prevention_Cheat_Sheet",
+        "XPath_Injection_Prevention_Cheat_Sheet",
+        "XML_Security_Cheat_Sheet",
+        "Web_Service_Security_Cheat_Sheet",
+        "Secure_Application_Development_Cheat_Sheet",
+        "Secure_Code_Review_Cheat_Sheet",
+        "DotNet_Security_Cheat_Sheet",
+        "Server_Side_Request_Forgery_Prevention_Cheat_Sheet",
+        "Input_Validation_Cheat_Sheet",
+        "Vulnerable_Dependency_Management_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "XML_External_Entity_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "XML External Entity Prevention - OWASP Cheat Sheet Series",
+          "score": -20.032211208523204
+        },
+        {
+          "doc_id": "XPath_Injection_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "XPath Injection Prevention - OWASP Cheat Sheet Series",
+          "score": -17.49067911840117
+        },
+        {
+          "doc_id": "XML_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "XML Security - OWASP Cheat Sheet Series",
+          "score": -15.573159498231286
+        },
+        {
+          "doc_id": "Web_Service_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Web Service Security - OWASP Cheat Sheet Series",
+          "score": -8.569518679011814
+        },
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -7.159284793246959
+        },
+        {
+          "doc_id": "Secure_Code_Review_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Code Review - OWASP Cheat Sheet Series",
+          "score": -6.393930595887778
+        },
+        {
+          "doc_id": "DotNet_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "DotNet Security - OWASP Cheat Sheet Series",
+          "score": -4.745620754784687
+        },
+        {
+          "doc_id": "Server_Side_Request_Forgery_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Server Side Request Forgery Prevention - OWASP Cheat Sheet Series",
+          "score": -4.194435802249648
+        },
+        {
+          "doc_id": "Input_Validation_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Input Validation - OWASP Cheat Sheet Series",
+          "score": -2.710355028405152
+        },
+        {
+          "doc_id": "Vulnerable_Dependency_Management_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Vulnerable Dependency Management - OWASP Cheat Sheet Series",
+          "score": -1.7853732812674827
+        }
+      ],
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "XML_External_Entity_Prevention_Cheat_Sheet": [],
+        "CWE-611": [
+          "prevention"
+        ]
+      }
+    },
+    {
+      "query_id": "operating system command injection defense",
+      "query": "operating system command injection defense",
+      "category": "remediation",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "OS_Command_Injection_Defense_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "Injection_Prevention_Cheat_Sheet",
+        "CWE-78",
+        "Secure_Application_Development_Cheat_Sheet",
+        "CWE-805",
+        "DotNet_Security_Cheat_Sheet",
+        "CWE-129",
+        "CWE-787",
+        "CWE-131",
+        "CWE-120",
+        "Logging_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "Injection_Prevention_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Injection Prevention - OWASP Cheat Sheet Series",
+          "score": -13.909316576234403
+        },
+        {
+          "doc_id": "CWE-78",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Neutralization of Special Elements used in an OS Command",
+          "score": -7.073671747128838
+        },
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -5.690078571670698
+        },
+        {
+          "doc_id": "CWE-805",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Buffer Access with Incorrect Length Value",
+          "score": -4.6304473164289695
+        },
+        {
+          "doc_id": "DotNet_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "DotNet Security - OWASP Cheat Sheet Series",
+          "score": -4.208938924162965
+        },
+        {
+          "doc_id": "CWE-129",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Validation of Array Index",
+          "score": -3.9864686020766693
+        },
+        {
+          "doc_id": "CWE-787",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Out-of-bounds Write",
+          "score": -3.975365689987412
+        },
+        {
+          "doc_id": "CWE-131",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Incorrect Calculation of Buffer Size",
+          "score": -3.801677573016752
+        },
+        {
+          "doc_id": "CWE-120",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Buffer Copy without Checking Size of Input",
+          "score": -3.5534390241225786
+        },
+        {
+          "doc_id": "Logging_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Logging - OWASP Cheat Sheet Series",
+          "score": -3.360643271522442
+        }
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "OS_Command_Injection_Defense_Cheat_Sheet": [
+          "operating"
+        ]
+      }
+    },
+    {
+      "query_id": "directory traversal file path attacks",
+      "query": "directory traversal file path attacks",
+      "category": "synonym",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Path_Traversal_Prevention_Cheat_Sheet",
+        "CWE-23"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CWE-28",
+        "CWE-34",
+        "CWE-35",
+        "CWE-26",
+        "CWE-25",
+        "CWE-27",
+        "CWE-29",
+        "CWE-30",
+        "CWE-31",
+        "CWE-32"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CWE-28",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: '..\\filedir'",
+          "score": -15.950280112007219
+        },
+        {
+          "doc_id": "CWE-34",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: '....//'",
+          "score": -15.642940906036266
+        },
+        {
+          "doc_id": "CWE-35",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: '.../...//'",
+          "score": -15.63709323232233
+        },
+        {
+          "doc_id": "CWE-26",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: '/dir/../filename'",
+          "score": -15.609403382344135
+        },
+        {
+          "doc_id": "CWE-25",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: '/../filedir'",
+          "score": -15.583059342579801
+        },
+        {
+          "doc_id": "CWE-27",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: 'dir/../../filename'",
+          "score": -15.538463655089474
+        },
+        {
+          "doc_id": "CWE-29",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: '\\..\\filename'",
+          "score": -15.526953893816929
+        },
+        {
+          "doc_id": "CWE-30",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: '\\dir\\..\\filename'",
+          "score": -15.479418476004492
+        },
+        {
+          "doc_id": "CWE-31",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: 'dir\\..\\..\\filename'",
+          "score": -15.464730791174214
+        },
+        {
+          "doc_id": "CWE-32",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Path Traversal: '...' (Triple Dot)",
+          "score": -15.324807366909841
+        }
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "Path_Traversal_Prevention_Cheat_Sheet": [
+          "attacks"
+        ],
+        "CWE-23": []
+      }
+    },
+    {
+      "query_id": "secure upload of user files",
+      "query": "secure upload of user files",
+      "category": "remediation",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "File_Upload_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "File_Upload_Cheat_Sheet",
+        "Laravel_Cheat_Sheet",
+        "Secure_Application_Development_Cheat_Sheet",
+        "Secure_Code_Review_Cheat_Sheet",
+        "FastAPI_Security_Cheat_Sheet",
+        "Server_Side_Document_and_Media_Rendering_Cheat_Sheet",
+        "Symfony_Cheat_Sheet",
+        "Abuse_Case_Cheat_Sheet",
+        "Ruby_on_Rails_Cheat_Sheet",
+        "Logging_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "File_Upload_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "File Upload - OWASP Cheat Sheet Series",
+          "score": -11.828991826315688
+        },
+        {
+          "doc_id": "Laravel_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Laravel - OWASP Cheat Sheet Series",
+          "score": -8.739878062730197
+        },
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -7.1841617430833615
+        },
+        {
+          "doc_id": "Secure_Code_Review_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Code Review - OWASP Cheat Sheet Series",
+          "score": -6.115289379211226
+        },
+        {
+          "doc_id": "FastAPI_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "FastAPI Security - OWASP Cheat Sheet Series",
+          "score": -5.711905720604978
+        },
+        {
+          "doc_id": "Server_Side_Document_and_Media_Rendering_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Server Side Document and Media Rendering - OWASP Cheat Sheet Series",
+          "score": -5.483935863417458
+        },
+        {
+          "doc_id": "Symfony_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Symfony - OWASP Cheat Sheet Series",
+          "score": -5.258090758308666
+        },
+        {
+          "doc_id": "Abuse_Case_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Abuse Case - OWASP Cheat Sheet Series",
+          "score": -4.11239711568573
+        },
+        {
+          "doc_id": "Ruby_on_Rails_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Ruby on Rails - OWASP Cheat Sheet Series",
+          "score": -4.082231486190642
+        },
+        {
+          "doc_id": "Logging_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Logging - OWASP Cheat Sheet Series",
+          "score": -3.2592819878857178
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "File_Upload_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "store passwords using strong hashes",
+      "query": "store passwords using strong hashes",
+      "category": "remediation",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Password_Storage_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "Password_Storage_Cheat_Sheet",
+        "CWE-916",
+        "CWE-259",
+        "CWE-798",
+        "CWE-759",
+        "CWE-760",
+        "Authentication_Cheat_Sheet",
+        "CI_CD_Security_Cheat_Sheet",
+        "Session_Management_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "Password_Storage_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Password Storage - OWASP Cheat Sheet Series",
+          "score": -12.128931508907801
+        },
+        {
+          "doc_id": "CWE-916",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Use of Password Hash With Insufficient Computational Effort",
+          "score": -11.380786191972891
+        },
+        {
+          "doc_id": "CWE-259",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Use of Hard-coded Password",
+          "score": -10.868450361794203
+        },
+        {
+          "doc_id": "CWE-798",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Use of Hard-coded Credentials",
+          "score": -9.455349073017347
+        },
+        {
+          "doc_id": "CWE-759",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Use of a One-Way Hash without a Salt",
+          "score": -8.269994592470571
+        },
+        {
+          "doc_id": "CWE-760",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Use of a One-Way Hash with a Predictable Salt",
+          "score": -7.8013358258071825
+        },
+        {
+          "doc_id": "Authentication_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Authentication - OWASP Cheat Sheet Series",
+          "score": -6.864953024270771
+        },
+        {
+          "doc_id": "CI_CD_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "CI CD Security - OWASP Cheat Sheet Series",
+          "score": -2.4956855375664393
+        },
+        {
+          "doc_id": "Session_Management_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Session Management - OWASP Cheat Sheet Series",
+          "score": -2.4083385838479283
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "Password_Storage_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "multifactor user authentication",
+      "query": "multifactor user authentication",
+      "category": "concept",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Multifactor_Authentication_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CVE-2026-131526",
+        "Multifactor_Authentication_Cheat_Sheet",
+        "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47",
+        "CVE-2026-147395",
+        "Authentication_Cheat_Sheet",
+        "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215",
+        "Forgot_Password_Cheat_Sheet",
+        "Passkey_Security_Cheat_Sheet",
+        "DotNet_Security_Cheat_Sheet",
+        "Secure_Application_Development_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CVE-2026-131526",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-131526",
+          "score": -14.148804138004907
+        },
+        {
+          "doc_id": "Multifactor_Authentication_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Multifactor Authentication - OWASP Cheat Sheet Series",
+          "score": -8.948532872158138
+        },
+        {
+          "doc_id": "attack-pattern--6c427a0d-e0df-41f8-b522-e59eaab44c47",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Steal Application Specific Passwords",
+          "score": -8.919107213222894
+        },
+        {
+          "doc_id": "CVE-2026-147395",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-147395",
+          "score": -8.147911915112822
+        },
+        {
+          "doc_id": "Authentication_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Authentication - OWASP Cheat Sheet Series",
+          "score": -8.041887681474343
+        },
+        {
+          "doc_id": "attack-pattern--7decb26c-715c-40cf-b7e0-026f7d7cc215",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Device Registration",
+          "score": -7.327707961409571
+        },
+        {
+          "doc_id": "Forgot_Password_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Forgot Password - OWASP Cheat Sheet Series",
+          "score": -7.212817930719904
+        },
+        {
+          "doc_id": "Passkey_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Passkey Security - OWASP Cheat Sheet Series",
+          "score": -5.593748950422357
+        },
+        {
+          "doc_id": "DotNet_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "DotNet Security - OWASP Cheat Sheet Series",
+          "score": -5.220641732917176
+        },
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -4.645663679221173
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.5,
+      "first_relevant_rank": 2,
+      "query_terms_absent_from_expected_documents": {
+        "Multifactor_Authentication_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "authorization and access control policy",
+      "query": "authorization and access control policy",
+      "category": "concept",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Access_Control_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CVE-2026-132090",
+        "Authorization_Patterns_Cheat_Sheet",
+        "CWE-647",
+        "CWE-1192",
+        "Authorization_Decisions_And_Output_Handling_Cheat_Sheet",
+        "CWE-285",
+        "CWE-862",
+        "CWE-863",
+        "Authorization_Cheat_Sheet",
+        "Authorization_Regression_Testing_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CVE-2026-132090",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-132090",
+          "score": -16.484965699156156
+        },
+        {
+          "doc_id": "Authorization_Patterns_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Authorization Patterns - OWASP Cheat Sheet Series",
+          "score": -15.092576767380088
+        },
+        {
+          "doc_id": "CWE-647",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Use of Non-Canonical URL Paths for Authorization Decisions",
+          "score": -13.924137266980274
+        },
+        {
+          "doc_id": "CWE-1192",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Identifier for IP Block used in System-On-Chip (SOC)",
+          "score": -12.731689510903486
+        },
+        {
+          "doc_id": "Authorization_Decisions_And_Output_Handling_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Authorization Decisions And Output Handling - OWASP Cheat Sheet Series",
+          "score": -11.498708104153547
+        },
+        {
+          "doc_id": "CWE-285",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Authorization",
+          "score": -11.267552321915796
+        },
+        {
+          "doc_id": "CWE-862",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Missing Authorization",
+          "score": -11.13029884196565
+        },
+        {
+          "doc_id": "CWE-863",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Incorrect Authorization",
+          "score": -10.813572264508444
+        },
+        {
+          "doc_id": "Authorization_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Authorization - OWASP Cheat Sheet Series",
+          "score": -9.06982988731579
+        },
+        {
+          "doc_id": "Authorization_Regression_Testing_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Authorization Regression Testing - OWASP Cheat Sheet Series",
+          "score": -8.688676800012788
+        }
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "Access_Control_Cheat_Sheet": [
+          "and",
+          "policy"
+        ]
+      }
+    },
+    {
+      "query_id": "encrypt sensitive data and manage keys",
+      "query": "encrypt sensitive data and manage keys",
+      "category": "remediation",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Cryptographic_Storage_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157",
+        "Cryptographic_Storage_Cheat_Sheet",
+        "CWE-327",
+        "Drone_Security_Cheat_Sheet",
+        "Secrets_Management_Cheat_Sheet",
+        "Zero_Trust_Architecture_Cheat_Sheet",
+        "Docker_Security_Cheat_Sheet",
+        "Kubernetes_Security_Cheat_Sheet",
+        "CI_CD_Security_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "course-of-action--feff9142-e8c2-46f4-842b-bd6fb3d41157",
+          "source": "mitre-attack",
+          "type": "attack-course-of-action",
+          "domain": "enterprise-attack",
+          "title": "Encrypt Sensitive Information",
+          "score": -24.387903821985134
+        },
+        {
+          "doc_id": "Cryptographic_Storage_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Cryptographic Storage - OWASP Cheat Sheet Series",
+          "score": -10.015343394517538
+        },
+        {
+          "doc_id": "CWE-327",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Use of a Broken or Risky Cryptographic Algorithm",
+          "score": -7.194946675478654
+        },
+        {
+          "doc_id": "Drone_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Drone Security - OWASP Cheat Sheet Series",
+          "score": -6.742799799708
+        },
+        {
+          "doc_id": "Secrets_Management_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secrets Management - OWASP Cheat Sheet Series",
+          "score": -5.3461679362362915
+        },
+        {
+          "doc_id": "Zero_Trust_Architecture_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Zero Trust Architecture - OWASP Cheat Sheet Series",
+          "score": -3.7166890583646826
+        },
+        {
+          "doc_id": "Docker_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Docker Security - OWASP Cheat Sheet Series",
+          "score": -2.4937882131593385
+        },
+        {
+          "doc_id": "Kubernetes_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Kubernetes Security - OWASP Cheat Sheet Series",
+          "score": -2.270581815071952
+        },
+        {
+          "doc_id": "CI_CD_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "CI CD Security - OWASP Cheat Sheet Series",
+          "score": -2.2672995547274093
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.5,
+      "first_relevant_rank": 2,
+      "query_terms_absent_from_expected_documents": {
+        "Cryptographic_Storage_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "tls secure transport configuration",
+      "query": "TLS secure transport configuration",
+      "category": "cross_source",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Transport_Layer_Protection_Cheat_Sheet",
+        "Transport_Layer_Security_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "HTTP_Strict_Transport_Security_Cheat_Sheet",
+        "Transport_Layer_Security_Cheat_Sheet",
+        "Secure_Application_Development_Cheat_Sheet",
+        "gRPC_Security_Cheat_Sheet",
+        "NoSQL_Security_Cheat_Sheet",
+        "Database_Security_Cheat_Sheet",
+        "Pinning_Cheat_Sheet",
+        "Secure_Code_Review_Cheat_Sheet",
+        "DotNet_Security_Cheat_Sheet",
+        "Post_Quantum_Cryptography_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "HTTP_Strict_Transport_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "HTTP Strict Transport Security - OWASP Cheat Sheet Series",
+          "score": -12.770388869251144
+        },
+        {
+          "doc_id": "Transport_Layer_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Transport Layer Security - OWASP Cheat Sheet Series",
+          "score": -12.339461714239459
+        },
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -9.169182478755737
+        },
+        {
+          "doc_id": "gRPC_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "gRPC Security - OWASP Cheat Sheet Series",
+          "score": -7.465616999402339
+        },
+        {
+          "doc_id": "NoSQL_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "NoSQL Security - OWASP Cheat Sheet Series",
+          "score": -6.8924053943697
+        },
+        {
+          "doc_id": "Database_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Database Security - OWASP Cheat Sheet Series",
+          "score": -6.073145951951813
+        },
+        {
+          "doc_id": "Pinning_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Pinning - OWASP Cheat Sheet Series",
+          "score": -5.422983796851054
+        },
+        {
+          "doc_id": "Secure_Code_Review_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Code Review - OWASP Cheat Sheet Series",
+          "score": -5.3641217049981
+        },
+        {
+          "doc_id": "DotNet_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "DotNet Security - OWASP Cheat Sheet Series",
+          "score": -4.998086787525467
+        },
+        {
+          "doc_id": "Post_Quantum_Cryptography_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Post Quantum Cryptography - OWASP Cheat Sheet Series",
+          "score": -4.436188653200736
+        }
+      ],
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.5,
+      "first_relevant_rank": 2,
+      "query_terms_absent_from_expected_documents": {
+        "Transport_Layer_Protection_Cheat_Sheet": [
+          "configuration",
+          "secure",
+          "tls"
+        ],
+        "Transport_Layer_Security_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "audit logging without exposing secrets",
+      "query": "audit logging without exposing secrets",
+      "category": "remediation",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Logging_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CI_CD_Security_Cheat_Sheet",
+        "Kubernetes_Security_Cheat_Sheet",
+        "Multi_Tenant_Security_Cheat_Sheet",
+        "Passkey_Security_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CI_CD_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "CI CD Security - OWASP Cheat Sheet Series",
+          "score": -8.381438816833146
+        },
+        {
+          "doc_id": "Kubernetes_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Kubernetes Security - OWASP Cheat Sheet Series",
+          "score": -5.478216731075451
+        },
+        {
+          "doc_id": "Multi_Tenant_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Multi Tenant Security - OWASP Cheat Sheet Series",
+          "score": -4.64279437257456
+        },
+        {
+          "doc_id": "Passkey_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Passkey Security - OWASP Cheat Sheet Series",
+          "score": -1.7789746649399811
+        }
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "Logging_Cheat_Sheet": [
+          "exposing"
+        ]
+      }
+    },
+    {
+      "query_id": "validate untrusted input data",
+      "query": "validate untrusted input data",
+      "category": "cross_source",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Input_Validation_Cheat_Sheet",
+        "CWE-20"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "CWE-112",
+        "CVE-2026-93576",
+        "NoSQL_Security_Cheat_Sheet",
+        "Input_Validation_Cheat_Sheet",
+        "CWE-1285",
+        "CWE-114",
+        "Laravel_Cheat_Sheet",
+        "React_Security_Cheat_Sheet",
+        "Secure_AI_Model_Ops_Cheat_Sheet",
+        "CWE-20"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "CWE-112",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Missing XML Validation",
+          "score": -14.232342783498646
+        },
+        {
+          "doc_id": "CVE-2026-93576",
+          "source": "nvd",
+          "type": "vulnerability",
+          "domain": "",
+          "title": "CVE-2026-93576",
+          "score": -12.872001651702456
+        },
+        {
+          "doc_id": "NoSQL_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "NoSQL Security - OWASP Cheat Sheet Series",
+          "score": -10.632604916849678
+        },
+        {
+          "doc_id": "Input_Validation_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Input Validation - OWASP Cheat Sheet Series",
+          "score": -10.404444732868535
+        },
+        {
+          "doc_id": "CWE-1285",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Validation of Specified Index, Position, or Offset in Input",
+          "score": -10.267632829304203
+        },
+        {
+          "doc_id": "CWE-114",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Process Control",
+          "score": -9.558208261827739
+        },
+        {
+          "doc_id": "Laravel_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Laravel - OWASP Cheat Sheet Series",
+          "score": -8.550502019863762
+        },
+        {
+          "doc_id": "React_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "React Security - OWASP Cheat Sheet Series",
+          "score": -8.514852363183783
+        },
+        {
+          "doc_id": "Secure_AI_Model_Ops_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure AI Model Ops - OWASP Cheat Sheet Series",
+          "score": -8.439127251983978
+        },
+        {
+          "doc_id": "CWE-20",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Improper Input Validation",
+          "score": -8.137524500288267
+        }
+      ],
+      "recall_at_5": 0.5,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.25,
+      "first_relevant_rank": 4,
+      "query_terms_absent_from_expected_documents": {
+        "Input_Validation_Cheat_Sheet": [],
+        "CWE-20": []
+      }
+    },
+    {
+      "query_id": "threat modeling application security",
+      "query": "threat modeling application security",
+      "category": "concept",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Threat_Modeling_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "Threat_Modeling_Cheat_Sheet",
+        "Microservices_based_Security_Arch_Doc_Cheat_Sheet",
+        "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1",
+        "Legacy_Application_Management_Cheat_Sheet",
+        "CWE-288",
+        "Secure_Product_Design_Cheat_Sheet",
+        "Infrastructure_as_Code_Security_Cheat_Sheet",
+        "Attack_Surface_Analysis_Cheat_Sheet",
+        "CWE-602"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "Threat_Modeling_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Threat Modeling - OWASP Cheat Sheet Series",
+          "score": -18.71216227410287
+        },
+        {
+          "doc_id": "Microservices_based_Security_Arch_Doc_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Microservices based Security Arch Doc - OWASP Cheat Sheet Series",
+          "score": -13.278892256070577
+        },
+        {
+          "doc_id": "course-of-action--25dc1ce8-eb55-4333-ae30-a7cb4f5894a1",
+          "source": "mitre-attack",
+          "type": "attack-course-of-action",
+          "domain": "enterprise-attack",
+          "title": "Application Developer Guidance",
+          "score": -10.783895637449211
+        },
+        {
+          "doc_id": "Legacy_Application_Management_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Legacy Application Management - OWASP Cheat Sheet Series",
+          "score": -9.585803919612076
+        },
+        {
+          "doc_id": "CWE-288",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Authentication Bypass Using an Alternate Path or Channel",
+          "score": -9.253455158614265
+        },
+        {
+          "doc_id": "Secure_Product_Design_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Product Design - OWASP Cheat Sheet Series",
+          "score": -8.985112564805629
+        },
+        {
+          "doc_id": "Infrastructure_as_Code_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Infrastructure as Code Security - OWASP Cheat Sheet Series",
+          "score": -8.683499453054145
+        },
+        {
+          "doc_id": "Attack_Surface_Analysis_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Attack Surface Analysis - OWASP Cheat Sheet Series",
+          "score": -8.445626130120699
+        },
+        {
+          "doc_id": "CWE-602",
+          "source": "cwe",
+          "type": "weakness",
+          "domain": "",
+          "title": "Client-Side Enforcement of Server-Side Security",
+          "score": -7.533525846301801
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "Threat_Modeling_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "software supply chain security controls",
+      "query": "software supply chain security controls",
+      "category": "cross_source",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "Software_Supply_Chain_Security_Cheat_Sheet"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "Secure_Application_Development_Cheat_Sheet",
+        "Software_Supply_Chain_Security_Cheat_Sheet",
+        "Automotive_Security_Cheat_Sheet",
+        "Zero_Trust_Architecture_Cheat_Sheet",
+        "Secure_Coding_with_AI_Cheat_Sheet",
+        "Drone_Security_Cheat_Sheet",
+        "Mobile_Application_Security_Cheat_Sheet",
+        "Dependency_Graph_SBOM_Cheat_Sheet",
+        "Kubernetes_Security_Cheat_Sheet",
+        "Docker_Security_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "Secure_Application_Development_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Application Development - OWASP Cheat Sheet Series",
+          "score": -10.355127700632888
+        },
+        {
+          "doc_id": "Software_Supply_Chain_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Software Supply Chain Security - OWASP Cheat Sheet Series",
+          "score": -10.20297304672198
+        },
+        {
+          "doc_id": "Automotive_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Automotive Security - OWASP Cheat Sheet Series",
+          "score": -7.655965853407052
+        },
+        {
+          "doc_id": "Zero_Trust_Architecture_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Zero Trust Architecture - OWASP Cheat Sheet Series",
+          "score": -5.783454271420088
+        },
+        {
+          "doc_id": "Secure_Coding_with_AI_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Secure Coding with AI - OWASP Cheat Sheet Series",
+          "score": -5.233079032355191
+        },
+        {
+          "doc_id": "Drone_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Drone Security - OWASP Cheat Sheet Series",
+          "score": -5.102736378603687
+        },
+        {
+          "doc_id": "Mobile_Application_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Mobile Application Security - OWASP Cheat Sheet Series",
+          "score": -5.08494641453405
+        },
+        {
+          "doc_id": "Dependency_Graph_SBOM_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Dependency Graph SBOM - OWASP Cheat Sheet Series",
+          "score": -4.999279979751288
+        },
+        {
+          "doc_id": "Kubernetes_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Kubernetes Security - OWASP Cheat Sheet Series",
+          "score": -4.967316994417468
+        },
+        {
+          "doc_id": "Docker_Security_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Docker Security - OWASP Cheat Sheet Series",
+          "score": -4.47661026018236
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.5,
+      "first_relevant_rank": 2,
+      "query_terms_absent_from_expected_documents": {
+        "Software_Supply_Chain_Security_Cheat_Sheet": []
+      }
+    },
+    {
+      "query_id": "phishing social engineering technique",
+      "query": "phishing social engineering technique",
+      "category": "cross_source",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "attack-pattern--41e4d77a-6275-4976-9e35-785985598519",
+        "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df",
+        "Multifactor_Authentication_Cheat_Sheet",
+        "Authentication_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "attack-pattern--41e4d77a-6275-4976-9e35-785985598519",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Social Engineering",
+          "score": -20.02998761707669
+        },
+        {
+          "doc_id": "attack-pattern--defc1257-4db1-4fb3-8ef5-bb77f63146df",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "mobile-attack",
+          "title": "Phishing",
+          "score": -15.909039808636527
+        },
+        {
+          "doc_id": "Multifactor_Authentication_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Multifactor Authentication - OWASP Cheat Sheet Series",
+          "score": -3.0042453450536777
+        },
+        {
+          "doc_id": "Authentication_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Authentication - OWASP Cheat Sheet Series",
+          "score": -1.4173013608822833
+        }
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b": [
+          "technique"
+        ]
+      }
+    },
+    {
+      "query_id": "powershell command execution sub technique",
+      "query": "PowerShell command execution sub technique",
+      "category": "concept",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+      ],
+      "retrieved_doc_ids_at_10": [],
+      "retrieved": [],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736": [
+          "sub",
+          "technique"
+        ]
+      }
+    },
+    {
+      "query_id": "public facing application exploitation",
+      "query": "public facing application exploitation",
+      "category": "cross_source",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c",
+        "x-mitre-analytic--1762aa55-010b-4a26-b439-7afcfcc5613d",
+        "x-mitre-analytic--41990c88-06e2-4453-88bf-6bebe776a9a1",
+        "x-mitre-analytic--193167de-400a-4ea3-a8db-93e4bf628068",
+        "attack-pattern--f4b843c1-7e92-4701-8fed-ce82f8be2636",
+        "attack-pattern--bbc3cba7-84ae-410d-b18b-16750731dfa2",
+        "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d",
+        "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6",
+        "Legacy_Application_Management_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Exploit Public-Facing Application",
+          "score": -21.22417806979763
+        },
+        {
+          "doc_id": "x-mitre-analytic--1762aa55-010b-4a26-b439-7afcfcc5613d",
+          "source": "mitre-attack",
+          "type": "attack-x-mitre-analytic",
+          "domain": "enterprise-attack",
+          "title": "Analytic 2026",
+          "score": -18.364288195843038
+        },
+        {
+          "doc_id": "x-mitre-analytic--41990c88-06e2-4453-88bf-6bebe776a9a1",
+          "source": "mitre-attack",
+          "type": "attack-x-mitre-analytic",
+          "domain": "enterprise-attack",
+          "title": "Analytic 1959",
+          "score": -18.364288195843038
+        },
+        {
+          "doc_id": "x-mitre-analytic--193167de-400a-4ea3-a8db-93e4bf628068",
+          "source": "mitre-attack",
+          "type": "attack-x-mitre-analytic",
+          "domain": "enterprise-attack",
+          "title": "Analytic 1940",
+          "score": -18.18752358032777
+        },
+        {
+          "doc_id": "attack-pattern--f4b843c1-7e92-4701-8fed-ce82f8be2636",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Exploits",
+          "score": -13.370294696129513
+        },
+        {
+          "doc_id": "attack-pattern--bbc3cba7-84ae-410d-b18b-16750731dfa2",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Exploits",
+          "score": -12.83325659850944
+        },
+        {
+          "doc_id": "course-of-action--20f6a9df-37c4-4e20-9e47-025983b1b39d",
+          "source": "mitre-attack",
+          "type": "attack-course-of-action",
+          "domain": "enterprise-attack",
+          "title": "Filter Network Traffic",
+          "score": -10.281157025196187
+        },
+        {
+          "doc_id": "attack-pattern--d742a578-d70e-4d0e-96a6-02a9c30204e6",
+          "source": "mitre-attack",
+          "type": "attack-attack-pattern",
+          "domain": "enterprise-attack",
+          "title": "Drive-by Compromise",
+          "score": -6.268615325771371
+        },
+        {
+          "doc_id": "Legacy_Application_Management_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "Legacy Application Management - OWASP Cheat Sheet Series",
+          "score": -5.577257304100343
+        }
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "first_relevant_rank": 1,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c": [
+          "facing",
+          "public"
+        ]
+      }
+    },
+    {
+      "query_id": "remote administration services technique",
+      "query": "remote administration services technique",
+      "category": "synonym",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba"
+      ],
+      "retrieved_doc_ids_at_10": [],
+      "retrieved": [],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba": [
+          "administration",
+          "technique"
+        ]
+      }
+    },
+    {
+      "query_id": "user runs malicious file technique",
+      "query": "user runs malicious file technique",
+      "category": "synonym",
+      "exact_identifier": false,
+      "expected_doc_ids": [
+        "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5"
+      ],
+      "retrieved_doc_ids_at_10": [
+        "XSS_Filter_Evasion_Cheat_Sheet"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "XSS_Filter_Evasion_Cheat_Sheet",
+          "source": "owasp",
+          "type": "cheatsheet",
+          "domain": "",
+          "title": "XSS Filter Evasion - OWASP Cheat Sheet Series",
+          "score": -1.3333195590200848
+        }
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_relevant_rank": null,
+      "query_terms_absent_from_expected_documents": {
+        "attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5": [
+          "runs",
+          "technique"
+        ]
+      }
+    }
+  ]
+}

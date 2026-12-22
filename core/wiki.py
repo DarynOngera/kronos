@@ -10,6 +10,7 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import warnings
 from contextlib import closing
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -447,6 +448,14 @@ def _git(root, args, check=True):
 def _git_commit(root, changed_paths, message):
     if not changed_paths:
         return False
+    root = Path(root).resolve()
+    probe = _git(root, ["rev-parse", "--show-toplevel"], check=False)
+    if probe.returncode or Path(probe.stdout.strip()).resolve() != root:
+        warnings.warn(
+            f"Wiki changes were saved but not committed: {root} is not an independent Git repository root",
+            RuntimeWarning, stacklevel=2,
+        )
+        return False
     staged = [str(path).replace(os.sep, "/") for path in dict.fromkeys(changed_paths)]
     _git(root, ["add", "--", *staged])
     check = _git(root, ["diff", "--cached", "--quiet"], check=False)
@@ -460,6 +469,13 @@ def _git_commit(root, changed_paths, message):
 
 def initialize(root=DEFAULT_WIKI, *, git=True):
     root = Path(root).resolve()
+    if git:
+        probe = _git(root, ["rev-parse", "--show-toplevel"], check=False)
+        if not probe.returncode and Path(probe.stdout.strip()).resolve() != root:
+            raise WikiError(
+                f"Refusing to initialize or commit Wiki under parent repository "
+                f"{probe.stdout.strip()}; configure a dedicated Wiki root first"
+            )
     root.mkdir(parents=True, exist_ok=True)
     for folder in ("sources", "concepts", "vulnerabilities", "weaknesses", "techniques",
                    "entities", "analyses", "relationships", ".history"):
@@ -525,12 +541,17 @@ See [the wiki index](../index.md) for ingested records. URLs are included only w
         initial_changed.append(LOG_NAME)
     _git_created = False
     if git:
-        probe = _git(root, ["rev-parse", "--git-dir"], check=False)
+        probe = _git(root, ["rev-parse", "--show-toplevel"], check=False)
         if probe.returncode:
             _git(root, ["init", "-b", "main"])
             _git(root, ["config", "user.name", "KRONOS Wiki"])
             _git(root, ["config", "user.email", "kronos-wiki@localhost"])
             _git_created = True
+        elif Path(probe.stdout.strip()).resolve() != root:
+            raise WikiError(
+                f"Refusing to initialize or commit Wiki under parent repository "
+                f"{probe.stdout.strip()}; configure a dedicated Wiki root first"
+            )
         _index_from_state(root, state)
         initial_changed.append(INDEX_NAME)
         if _git_created or _git(root, ["status", "--porcelain"], check=True).stdout.strip():
@@ -807,6 +828,14 @@ def _write_synthesis_page(root, state, *, title, source, records, synthesis,
     if prior and prior != page_path:
         previous["status"] = "superseded"
         previous["superseded_by"] = page_path
+        prior_file = _safe_relative(root, prior)
+        if prior_file.exists():
+            prior_text = prior_file.read_text(encoding="utf-8")
+            metadata, body = parse_frontmatter(prior_text)
+            metadata["status"] = "superseded"
+            metadata["superseded_by"] = page_path
+            _snapshot_previous(root, prior, state)
+            _atomic_write(prior_file, _frontmatter(metadata) + body)
         status = "current"
     claims = synthesis.get("claims", [])
     content = [_frontmatter({
@@ -923,13 +952,31 @@ def ingest_archive(root=DEFAULT_WIKI, *, db_path=None, source="all", limit=DEFAU
         chosen_source = all_records[0][0][2]
         if any(item[0][2] != chosen_source for item in all_records):
             raise WikiError("Synthesis batch must contain records from one source")
-        source_hash_key = hashlib.sha256("\n".join(sorted(
-            f"{metadata['doc_id']}:{metadata['source_sha256']}" for _, metadata, _ in all_records
+        identity_key = hashlib.sha256("\n".join(sorted(
+            metadata["doc_id"] for _, metadata, _ in all_records
         )).encode()).hexdigest()
-        synthesis_key = f"v2:{chosen_source}:{source_hash_key}"
-        # If this content-derived batch already exists, the operation is idempotent.
-        if synthesis_key in state["synthesis"]:
-            synthesis_path = state["synthesis"][synthesis_key]
+        synthesis_key = f"v3:{chosen_source}:{identity_key}"
+        # Migrate an existing v2 content-keyed page by matching its stable
+        # source and document identity. Preserve the historical map entry.
+        if synthesis_key not in state["synthesis"]:
+            doc_ids = sorted(metadata["doc_id"] for _, metadata, _ in all_records)
+            for old_key, old_path in state["synthesis"].items():
+                if not old_key.startswith(f"v2:{chosen_source}:"):
+                    continue
+                if sorted(state["pages"].get(old_path, {}).get("doc_ids", [])) == doc_ids:
+                    state["synthesis"][synthesis_key] = old_path
+                    break
+        prior_synthesis_path = state["synthesis"].get(synthesis_key)
+        current_hashes = sorted(f"{metadata['doc_id']}:{metadata['source_sha256']}"
+                                for _, metadata, _ in all_records)
+        prior_hashes = sorted(
+            f"{item['doc_id']}:{item.get('source_sha256', '')}"
+            for item in state["pages"].get(prior_synthesis_path, {}).get("source_records", [])
+        ) if prior_synthesis_path else []
+        # Stable identity locates the page; source hashes determine whether the
+        # existing synthesis still represents the current source contents.
+        if prior_synthesis_path and current_hashes == prior_hashes:
+            synthesis_path = prior_synthesis_path
             counts["synthesis_skipped_duplicate"] = 1
         else:
             if synthesizer is None:

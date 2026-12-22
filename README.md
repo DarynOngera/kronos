@@ -3,7 +3,8 @@
 KRONOS is a local security-intelligence and assessment harness. It combines a
 provenance-preserving archive, SQLite FTS5 retrieval, evidence ingestion, and
 local Ollama inference. It does not run scans or execute model-generated
-commands.
+commands. Its initial harness can run one explicitly scoped passive HTTP header
+request; it does not perform active vulnerability testing.
 
 ## Requirements
 
@@ -18,6 +19,11 @@ Check the model service and installed models with:
 ```sh
 python3 -m pentest_ai models
 ```
+
+Use `models/pull-models.sh` to pull the configured upstream models. If the
+Foundation-Sec GGUF and [Modelfile](models/foundation-sec/Modelfile) are
+present, the script also creates the configured local `foundation-sec:1.1`
+Ollama model. The GGUF remains local model data and is not tracked.
 
 Configured roles and context sizes are in [config/models.json](config/models.json).
 General and security roles use 2,048-token contexts by default for the local
@@ -50,7 +56,9 @@ KRONOS itself performs no active testing.
 
 ## Retrieval and context
 
-Exact CVE, CWE and ATT&CK identifiers use the existing identifier table.
+Exact CVE, CWE, ATT&CK, CAPEC and supported related identifiers use the existing
+identifier table, including when they appear inside a question. Exact matches
+are retrieved ahead of ordinary keyword matches.
 Other queries use FTS5 AND matching, with question prefixes such as “Explain”
 removed. A small explicit terminology map runs alternatives independently;
 when those return no records, fallback searches a few longer literal terms.
@@ -127,19 +135,63 @@ sits above that baseline search API.
 - Ollama inference failures, malformed model JSON, and citation validation
   issues are surfaced. They are not silently converted into a success.
 
+Evidence-assisted `analyze` derives bounded archive queries from evidence
+services, products and identifiers. It checks Nmap evidence hosts against the
+declared assessment target and scope. Product-name matches remain unverified
+until version and configuration applicability are established.
+
 The archive's own operation and provenance guidance is in
 [archive/README.md](archive/README.md).
+
+## Native harness and local lab workflow
+
+KRONOS owns sessions, model routing, registered tools, scope checks, approvals,
+events and evidence. The first native tool set contains local archive search
+and a passive HTTP header check. The latter sends one `HEAD` request, does not
+follow redirects and has a five-second timeout. It does not test for
+vulnerabilities or mutate the target. Network execution has one concurrent
+request and a persistent per-target rate limit. See
+[the harness contract](docs/V2_HARNESS_SPEC.md).
+
+Scope remains disabled in `config/scope.json`. For a deliberately local lab,
+copy `config/lab-scope.example.json` to a separate file, review its assessment
+ID and ports, then run:
+
+```sh
+cp config/lab-scope.example.json config/local-lab-scope.json
+python3 -m harness --scope config/local-lab-scope.json \
+  --assessment-id local-lab-assessment --target localhost \
+  --url http://localhost:8080
+```
+
+The command requires the selected local service to be running and in scope. It
+records the response as content-addressed evidence and writes Markdown and JSON
+reports under `reports/`. Intrusive operations require active testing and an
+explicit one-time approval; no intrusive tool is registered by this workflow.
+
+To collect and prepare archive snapshots before building the local index, run:
+
+```sh
+python3 archive/collect.py --all
+python3 archive/validate.py
+python3 archive/prepare.py
+python3 archive/normalize.py
+python3 archive/build_index.py
+```
+
+Recent and modified NVD feeds are snapshots. Re-collecting them can change
+archive hashes and Wiki counts; it does not reproduce an earlier corpus unless
+the original snapshots are retained.
 
 ## Persistent local knowledge wiki
 
 The Markdown wiki is a persistent navigation and synthesis layer alongside
 RAG. Source-record pages retain normalized source text and provenance; optional
 Ollama synthesis is written to separate pages with citations. Neither layer
-rewrites the immutable archive. The wiki lives in its own local Git repository
-at `wiki/` (the project root itself need not be a Git repository).
+rewrites the immutable archive. In this checkout, `wiki/` is tracked by the
+main project repository; it is not an independent Git repository.
 
 ```sh
-python3 -m pentest_ai wiki init
 python3 -m pentest_ai wiki status
 python3 -m pentest_ai wiki ingest --source cwe --limit 20
 python3 -m pentest_ai wiki ingest --ids CWE-89 T1059.001
@@ -147,6 +199,15 @@ python3 -m pentest_ai wiki ingest --file research.md --url https://example.org/s
 python3 -m pentest_ai wiki query "Compare CWE-89 with OWASP SQL injection prevention"
 python3 -m pentest_ai wiki lint
 ```
+
+Existing Wiki pages can be queried and updated without Git initialization. In
+this checkout, `wiki init` refuses to treat the parent project repository as a
+Wiki-local repository. If the Wiki root is not its own Git repository, normal
+ingestion saves page and state changes but warns that it did not commit them;
+it will not commit Wiki files to the parent repository. The CLI currently uses
+the project `wiki/` path and has no external Wiki-root option. Independent
+history can be initialized only when that path is not inside another Git
+repository.
 
 Ingestion is bounded and resumable. A regular invocation advances per-source
 rowid checkpoints; repeat it to continue. `--refresh` rescans a source for
@@ -169,8 +230,8 @@ archive query expansion remains available in the same request.
 duplicate, orphan, supersession, and unresolved cross-reference checks.
 `wiki lint --llm` makes a bounded advisory pass and never edits pages. Each
 replaced page gets a content-hash snapshot under `wiki/.history/`; operations
-append to `wiki/log.md`. The CLI commits only files changed by that operation
-to the wiki-local Git history. See [wiki/AGENTS.md](wiki/AGENTS.md) for page
+append to `wiki/log.md`. When the Wiki has an independent repository, the CLI
+commits only files changed by that operation there. See [wiki/AGENTS.md](wiki/AGENTS.md) for page
 templates, trust rules, source-specific behavior, and maintenance guidance.
 
 For a concrete source-to-wiki trace, [the CWE-89 page](wiki/weaknesses/CWE-89.md)
@@ -193,3 +254,6 @@ model inference. See [the benchmark report](benchmarks/answer_quality/report.md)
 and [case labels](benchmarks/answer_quality/cases.jsonl). Semantic answer scores
 remain human-reviewed rubric fields; identifier checks alone do not establish
 that a cited source entails a claim.
+
+The native runtime uses Ollama and does not depend on OpenCode. An OpenCode SDK
+adapter is not implemented yet.

@@ -2,6 +2,7 @@ import json
 import time
 import urllib.request
 import urllib.error
+import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,6 +60,11 @@ def select_model(role="general"):
     fallback = CONFIG["default"]
 
     if fallback in available:
+        warnings.warn(
+            f"Model for role '{role}' ({requested}) is unavailable; falling back to "
+            f"configured default '{fallback}'.",
+            RuntimeWarning, stacklevel=2,
+        )
         return fallback
 
     raise ModelUnavailable(

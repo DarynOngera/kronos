@@ -1,27 +1,27 @@
-benchmarks/
-evidence/
-logs/
-evidence/
-models/foundation-sec/
+# Generated evidence and runtime logs
+/evidence/
+/logs/
+/reports/
 
-# Generated security intelligence data
-archive/raw/
-archive/staging/
-archive/index/
-archive/normalized/documents.jsonl
-
-# Local runtime data
-*.db
-*.db-shm
-*.db-wal
-
-# Generated security intelligence data
+# Local archive snapshots and derived runtime data
 /archive/raw/
 /archive/staging/
 /archive/index/
 /archive/normalized/documents.jsonl
+/archive/metadata/derived-manifest.jsonl
 
-# Local runtime data
+# Local model weights; retain the Modelfile in source control
+/models/foundation-sec/*.gguf
+
+# Runtime databases
 *.db
 *.db-shm
 *.db-wal
+
+# Generated benchmark reports and Python bytecode
+/benchmarks/**/__pycache__/
+/benchmarks/**/latest-results.json
+/benchmarks/**/latest-report.md
+/benchmarks/run-*.log
+__pycache__/
+*.py[cod]

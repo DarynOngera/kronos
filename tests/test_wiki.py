@@ -1,6 +1,7 @@
 import hashlib
 import json
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -139,6 +140,41 @@ class WikiTests(unittest.TestCase):
         self.assertIn("Potential conflicts (unresolved suggestions)", page)
         self.assertIn("Suggestion, not adjudicated", page)
         self.assertIn("source_ids", page)
+
+    def test_changed_synthesis_sources_supersede_previous_page(self):
+        def synth(_source, records, **_kwargs):
+            return "SQL synthesis", {"summary": "Updated synthesis.", "claims": [], "unverified": []}, []
+        first = ingest_archive(self.root, db_path=self.db, ids=["CWE-89"], limit=1,
+                               synthesize=True, batch_size=1, synthesizer=synth, commit=False)
+        old_path = first["synthesis_page"]
+        with self.connection() as conn:
+            conn.execute("UPDATE documents SET source_sha256=? WHERE doc_id='CWE-89'", ("c" * 64,))
+        second = ingest_archive(self.root, db_path=self.db, ids=["CWE-89"], limit=1,
+                                synthesize=True, batch_size=1, synthesizer=synth, commit=False)
+        self.assertNotEqual(old_path, second["synthesis_page"])
+        old_metadata, _ = wiki_module.parse_frontmatter((self.root / old_path).read_text())
+        self.assertEqual(old_metadata["status"], "superseded")
+        self.assertEqual(old_metadata["superseded_by"], second["synthesis_page"])
+
+    def test_wiki_git_init_refuses_parent_repository(self):
+        parent = Path(self.temp.name) / "parent"
+        parent.mkdir()
+        subprocess.run(["git", "init", str(parent)], check=True, capture_output=True)
+        nested = parent / "wiki"
+        with self.assertRaisesRegex(WikiError, "parent repository"):
+            initialize(nested)
+
+    def test_wiki_commit_skips_parent_repository_without_failing_ingestion(self):
+        parent = Path(self.temp.name) / "repo"
+        parent.mkdir()
+        subprocess.run(["git", "init", str(parent)], check=True, capture_output=True)
+        nested = parent / "wiki"
+        nested.mkdir()
+        (nested / "page.md").write_text("local wiki content\n")
+        with self.assertWarnsRegex(RuntimeWarning, "not an independent Git repository"):
+            committed = wiki_module._git_commit(nested, ["page.md"], "test")
+        self.assertFalse(committed)
+        self.assertFalse((parent / ".git" / "index").exists())
 
     def test_llm_conflict_lint_returns_suggestions_without_modifying_pages(self):
         def synth(_source, records, **_kwargs):

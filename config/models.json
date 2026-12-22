@@ -1,5 +1,23 @@
 {
   "default": "qwen3.5:4b",
+  "model_providers": {
+    "qwen3.5:4b": "ollama",
+    "foundation-sec:1.1": "ollama",
+    "deepseek-r1:8b": "ollama",
+    "qwen2.5-coder:7b-instruct": "ollama",
+    "qwen2.5:7b": "ollama",
+    "qwen2.5:3b": "ollama",
+    "llama3.2:1b": "ollama"
+  },
+  "model_capabilities": {
+    "qwen3.5:4b": {"context_size": 2048, "structured_output": {"api_mode": "json", "verified": false}, "tool_calling": false, "coding": false, "reasoning": false, "resource_class": "small"},
+    "foundation-sec:1.1": {"context_size": 4096, "structured_output": {"api_mode": "json", "verified": false}, "tool_calling": false, "coding": false, "reasoning": true, "resource_class": "large"},
+    "deepseek-r1:8b": {"context_size": 4096, "structured_output": {"api_mode": "json", "verified": false}, "tool_calling": false, "coding": false, "reasoning": true, "resource_class": "large"},
+    "qwen2.5-coder:7b-instruct": {"context_size": 4096, "structured_output": {"api_mode": "json", "verified": false}, "tool_calling": false, "coding": true, "reasoning": false, "resource_class": "large"},
+    "qwen2.5:7b": {"context_size": 4096, "structured_output": {"api_mode": "json", "verified": false}, "tool_calling": false, "coding": false, "reasoning": false, "resource_class": "large"},
+    "qwen2.5:3b": {"context_size": 2048, "structured_output": {"api_mode": "json", "verified": false}, "tool_calling": false, "coding": false, "reasoning": false, "resource_class": "small"},
+    "llama3.2:1b": {"context_size": 2048, "structured_output": {"api_mode": "json", "verified": false}, "tool_calling": false, "coding": false, "reasoning": false, "resource_class": "tiny"}
+  },
   "roles": {
     "general": "qwen3.5:4b",
     "coding": "qwen2.5-coder:7b-instruct",

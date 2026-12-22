@@ -1,0 +1,386 @@
+{
+  "run_at": "2026-12-21T07:42:36.700511+00:00",
+  "dataset_sha256": "f212198ab16dcf77beaac1c8845eec6f8994a1421d5ca3f647181db16ace1528",
+  "modes": [
+    "raw-source",
+    "wiki-only",
+    "combined",
+    "evidence-assisted"
+  ],
+  "case_count": 1,
+  "generation_status": "not run; retrieval-context comparison only",
+  "runs": [
+    {
+      "case_id": "sql_injection_guidance_and_scope",
+      "mode": "raw-source",
+      "status": "context-only",
+      "context_trace": {
+        "context_budget_tokens": 936,
+        "estimated_tokens": 924,
+        "included_sources": [
+          {
+            "citation_id": "SQL_Injection_Prevention_Cheat_Sheet",
+            "kind": "archive",
+            "source": "owasp",
+            "domain": "",
+            "title": "SQL Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "staging/owasp/20261220T031541Z/site/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+            "source_sha256": "c62c30b8acf040edd376ccad5f4f240de3956aa0cc200a1f9850ef84502b8bc1",
+            "retrieval_rank": 2,
+            "retrieval_score": -15.605480719916923,
+            "retrieval_method": "expansion",
+            "matched_query": "SQL injection prevention",
+            "estimated_tokens": 300,
+            "excerpt": "SQL Injection Prevention - OWASP Cheat Sheet Series Skip to content SQL Injection Prevention Cheat Sheet ¶ Introduction ¶ A SQL injection attack occurs when untrusted data (usually strings) becomes part of a query's SQL syntax, modifying the logic of the SQL request.\nImpact: A successful SQL injection attack can, depending on database features and privileges, read data from the database, modify database data (insert/update/delete), execute administration operations on the database (such as shutdown the DBMS), recover the content of a given file existing on the DBMS\n[ARCHIVE EXCERPT TRUNCATED TO FIT CONTEXT BUDGET]",
+            "truncated": true
+          },
+          {
+            "citation_id": "Injection_Prevention_Cheat_Sheet",
+            "kind": "archive",
+            "source": "owasp",
+            "domain": "",
+            "title": "Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "staging/owasp/20261220T031541Z/site/cheatsheets/Injection_Prevention_Cheat_Sheet.html",
+            "source_sha256": "41ffd45fc7263025f32baeb7a04a35e5d303ad1f67d42f2835212bb8e32ca95b",
+            "retrieval_rank": 1,
+            "retrieval_score": -18.376354549095584,
+            "retrieval_method": "expansion",
+            "matched_query": "SQL injection prevention",
+            "estimated_tokens": 305,
+            "excerpt": "Injection Prevention - OWASP Cheat Sheet Series Skip to content Injection Prevention Cheat Sheet ¶ Introduction ¶ This article is focused on providing clear, simple, actionable guidance for preventing injection flaws in your applications.\nInjection attacks, for example SQL Injection , are unfortunately very common.\nApplication accessibility is a very important factor in protection and prevention of injection flaws.\nOnly the minority of all applications within a company/enterprise are developed in house, where as most applications are from external sources.\nOpen source applications give at least\n[ARCHIVE EXCERPT TRUNCATED TO FIT CONTEXT BUDGET]",
+            "truncated": true
+          },
+          {
+            "citation_id": "Server_Side_Template_Injection_Prevention_Cheat_Sheet",
+            "kind": "archive",
+            "source": "owasp",
+            "domain": "",
+            "title": "Server Side Template Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "staging/owasp/20261220T031541Z/site/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.html",
+            "source_sha256": "b47f59d78b5ca53f8bbf16b60f503ee06904464b87cfab2b2fabe709e98e0b3d",
+            "retrieval_rank": 5,
+            "retrieval_score": -10.203454944520354,
+            "retrieval_method": "expansion",
+            "matched_query": "SQL injection prevention",
+            "estimated_tokens": 313,
+            "excerpt": "Server Side Template Injection Prevention - OWASP Cheat Sheet Series Skip to content Server-Side Template Injection Prevention Cheat Sheet ¶ Introduction ¶ Server-Side Template Injection (SSTI) happens when a server-side template engine evaluates untrusted input as template code instead of rendering it as data (Common Weakness Enumeration CWE-1336 ).\nEngines such as Jinja2, Twig, and FreeMarker have their own expression languages, so injected syntax runs with the engine's access to application objects.\nDepending on the engine and its configuration, the imp\n[ARCHIVE EXCERPT TRUNCATED TO FIT CONTEXT BUDGET]",
+            "truncated": true
+          }
+        ],
+        "omitted_sources": []
+      },
+      "scores": {
+        "context_evidence_completeness": 0.5,
+        "citation_support_rate_structural": null,
+        "uncertainty_handling_proxy": null,
+        "manual_review": {
+          "factual_correctness_0_to_2": null,
+          "citation_entailment_0_to_2": null,
+          "answer_completeness_0_to_2": null,
+          "uncertainty_handling_0_to_2": null
+        }
+      }
+    },
+    {
+      "case_id": "sql_injection_guidance_and_scope",
+      "mode": "wiki-only",
+      "status": "context-only",
+      "context_trace": {
+        "context_budget_tokens": 936,
+        "estimated_tokens": 912,
+        "included_sources": [
+          {
+            "citation_id": "wiki:concepts/SQL_Injection_Prevention_Cheat_Sheet.md#7c2437188b66",
+            "kind": "wiki_source",
+            "source": "wiki",
+            "title": "SQL Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "concepts/SQL_Injection_Prevention_Cheat_Sheet.md",
+            "source_sha256": "7c2437188b663040b0401f2a3128698c947cdcef2867aa5ec056dcd74f940a1d",
+            "estimated_tokens": 292,
+            "excerpt": "---\ntitle: \"SQL Injection Prevention - OWASP Cheat Sheet Series\"\n---\n# SQL Injection Prevention - OWASP Cheat Sheet Series\n> SQL Injection Prevention - OWASP Cheat Sheet Series Skip to content SQL Injection Prevention Cheat Sheet ¶ Introduction ¶ A SQL injection attack occurs when untrusted data (usually strings) becomes part of a query's SQL syntax, modifying the logic of the SQL request.\nFor other injection types, see the Injection Prevention Cheat Sheet .\nExamples of injections ¶ Basic SQL injection ¶ A simple SQL injection flaw in Java is shown below.",
+            "truncated": true,
+            "doc_ids": [
+              "SQL_Injection_Prevention_Cheat_Sheet"
+            ]
+          },
+          {
+            "citation_id": "wiki:concepts/sql-injection-vulnerability-synthesis-a1aec06ab5a9.md#b36f866202e2",
+            "kind": "wiki",
+            "source": "wiki",
+            "title": "SQL Injection Vulnerability",
+            "source_file": "concepts/sql-injection-vulnerability-synthesis-a1aec06ab5a9.md",
+            "source_sha256": "b36f866202e2bbe629db2397fbceaad9d50829775a9f159b67a88756c8e867eb",
+            "estimated_tokens": 299,
+            "excerpt": "---\npage_type: \"synthesis\"\ntitle: \"SQL Injection Vulnerability\"\nsource: \"cwe\"\nsource_records: [{\"doc_id\": \"CWE-89\", \"source\": \"cwe\", \"source_path\": \"staging/cwe/20261220T031448Z/cwec_v5.1.xml\", \"source_sha256\": \"80a5cc6afa1a8921a914cd7a36b46cdea8581f56ee634a948b20e9fa7ee84d8e\", \"source_version\": \"5.1\", \"collected_at\": \"2026-12-20T03:14:57.753253+00:00\", \"original_urls\": [], \"wiki_page\": \"weaknesses/CWE-89.md\"}]\n---\n# SQL Injection Vulnerability\n— supported by `CWE-89`.\n- [Improper Neutralization of Special Elements used in an SQL Command](../weaknesses/CWE-89.md) (`CWE-89`)",
+            "truncated": true,
+            "doc_ids": [
+              "CWE-89"
+            ]
+          },
+          {
+            "citation_id": "wiki:weaknesses/CWE-89.md#bc4f9500451e",
+            "kind": "wiki_source",
+            "source": "wiki",
+            "title": "Improper Neutralization of Special Elements used in an SQL Command",
+            "source_file": "weaknesses/CWE-89.md",
+            "source_sha256": "bc4f9500451e319f0068b88641d446cf0a326c58fe36a130c446082c2621afc0",
+            "estimated_tokens": 315,
+            "excerpt": "---\ntitle: \"Improper Neutralization of Special Elements used in an SQL Command\"\nsource: \"cwe\"\ndoc_id: \"CWE-89\"\ndomain: \"\"\nsource_records: [{\"doc_id\": \"CWE-89\", \"source\": \"cwe\", \"source_path\": \"staging/cwe/20261220T031448Z/cwec_v5.1.xml\", \"source_sha256\": \"80a5cc6afa1a8921a914cd7a36b46cdea8581f56ee634a948b20e9fa7ee84d8e\", \"source_version\": \"5.1\", \"collected_at\": \"2026-12-20T03:14:57.753253+00:00\", \"original_urls\": []}]\n- **Record ID:** `CWE-89`\n- **Source:** `cwe`\nConfidentiality Read Application Data Since SQL databases generally hold sensitive data, loss of confidentiality is a frequent problem with SQL injection vulnerabilities.\nBe careful of argument injection (CWE-88).",
+            "truncated": true,
+            "doc_ids": [
+              "CWE-89"
+            ]
+          }
+        ],
+        "omitted_sources": []
+      },
+      "scores": {
+        "context_evidence_completeness": 1.0,
+        "citation_support_rate_structural": null,
+        "uncertainty_handling_proxy": null,
+        "manual_review": {
+          "factual_correctness_0_to_2": null,
+          "citation_entailment_0_to_2": null,
+          "answer_completeness_0_to_2": null,
+          "uncertainty_handling_0_to_2": null
+        }
+      }
+    },
+    {
+      "case_id": "sql_injection_guidance_and_scope",
+      "mode": "combined",
+      "status": "context-only",
+      "context_trace": {
+        "context_budget_tokens": 936,
+        "estimated_tokens": 934,
+        "included_sources": [
+          {
+            "citation_id": "wiki:concepts/SQL_Injection_Prevention_Cheat_Sheet.md#7c2437188b66",
+            "kind": "wiki_source",
+            "source": "wiki",
+            "title": "SQL Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "concepts/SQL_Injection_Prevention_Cheat_Sheet.md",
+            "source_sha256": "7c2437188b663040b0401f2a3128698c947cdcef2867aa5ec056dcd74f940a1d",
+            "estimated_tokens": 145,
+            "excerpt": "---\npage_type: \"source_record\"\ntitle: \"SQL Injection Prevention - OWASP Cheat Sheet Series\"\n---",
+            "truncated": true,
+            "doc_ids": [
+              "SQL_Injection_Prevention_Cheat_Sheet"
+            ]
+          },
+          {
+            "citation_id": "wiki:concepts/sql-injection-vulnerability-synthesis-a1aec06ab5a9.md#b36f866202e2",
+            "kind": "wiki",
+            "source": "wiki",
+            "title": "SQL Injection Vulnerability",
+            "source_file": "concepts/sql-injection-vulnerability-synthesis-a1aec06ab5a9.md",
+            "source_sha256": "b36f866202e2bbe629db2397fbceaad9d50829775a9f159b67a88756c8e867eb",
+            "estimated_tokens": 147,
+            "excerpt": "---\ntitle: \"SQL Injection Vulnerability\"\n# SQL Injection Vulnerability\n— supported by `CWE-89`.",
+            "truncated": true,
+            "doc_ids": [
+              "CWE-89"
+            ]
+          },
+          {
+            "citation_id": "wiki:weaknesses/CWE-89.md#bc4f9500451e",
+            "kind": "wiki_source",
+            "source": "wiki",
+            "title": "Improper Neutralization of Special Elements used in an SQL Command",
+            "source_file": "weaknesses/CWE-89.md",
+            "source_sha256": "bc4f9500451e319f0068b88641d446cf0a326c58fe36a130c446082c2621afc0",
+            "estimated_tokens": 146,
+            "excerpt": "---\nsource: \"cwe\"\ndoc_id: \"CWE-89\"\ndomain: \"\"\n---\n- **Record ID:** `CWE-89`\n- **Source:** `cwe`\nBe careful of argument injection (CWE-88).",
+            "truncated": true,
+            "doc_ids": [
+              "CWE-89"
+            ]
+          },
+          {
+            "citation_id": "SQL_Injection_Prevention_Cheat_Sheet",
+            "kind": "archive",
+            "source": "owasp",
+            "domain": "",
+            "title": "SQL Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "staging/owasp/20261220T031541Z/site/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+            "source_sha256": "c62c30b8acf040edd376ccad5f4f240de3956aa0cc200a1f9850ef84502b8bc1",
+            "retrieval_rank": 2,
+            "retrieval_score": -15.605480719916923,
+            "retrieval_method": "expansion",
+            "matched_query": "SQL injection prevention",
+            "estimated_tokens": 161,
+            "excerpt": "SQL Injection Prevention - OWASP Cheat Sheet Series Skip to content SQL Injection Prevention Cheat Sheet ¶ Introduction ¶ A SQL\n[ARCHIVE EXCERPT TRUNCATED TO FIT CONTEXT BUDGET]",
+            "truncated": true
+          },
+          {
+            "citation_id": "Injection_Prevention_Cheat_Sheet",
+            "kind": "archive",
+            "source": "owasp",
+            "domain": "",
+            "title": "Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "staging/owasp/20261220T031541Z/site/cheatsheets/Injection_Prevention_Cheat_Sheet.html",
+            "source_sha256": "41ffd45fc7263025f32baeb7a04a35e5d303ad1f67d42f2835212bb8e32ca95b",
+            "retrieval_rank": 1,
+            "retrieval_score": -18.376354549095584,
+            "retrieval_method": "expansion",
+            "matched_query": "SQL injection prevention",
+            "estimated_tokens": 161,
+            "excerpt": "Injection Prevention - OWASP Cheat Sheet Series Skip to content Injection Prevention Cheat Sheet ¶ Introduction ¶ This article is focused o\n[ARCHIVE EXCERPT TRUNCATED TO FIT CONTEXT BUDGET]",
+            "truncated": true
+          },
+          {
+            "citation_id": "Server_Side_Template_Injection_Prevention_Cheat_Sheet",
+            "kind": "archive",
+            "source": "owasp",
+            "domain": "",
+            "title": "Server Side Template Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "staging/owasp/20261220T031541Z/site/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.html",
+            "source_sha256": "b47f59d78b5ca53f8bbf16b60f503ee06904464b87cfab2b2fabe709e98e0b3d",
+            "retrieval_rank": 5,
+            "retrieval_score": -10.203454944520354,
+            "retrieval_method": "expansion",
+            "matched_query": "SQL injection prevention",
+            "estimated_tokens": 159,
+            "excerpt": "Server Side Template Injection Prevention - OWASP Cheat Sheet Series Ski\n[ARCHIVE EXCERPT TRUNCATED TO FIT CONTEXT BUDGET]",
+            "truncated": true
+          }
+        ],
+        "omitted_sources": []
+      },
+      "scores": {
+        "context_evidence_completeness": 1.0,
+        "citation_support_rate_structural": null,
+        "uncertainty_handling_proxy": null,
+        "manual_review": {
+          "factual_correctness_0_to_2": null,
+          "citation_entailment_0_to_2": null,
+          "answer_completeness_0_to_2": null,
+          "uncertainty_handling_0_to_2": null
+        }
+      }
+    },
+    {
+      "case_id": "sql_injection_guidance_and_scope",
+      "mode": "evidence-assisted",
+      "status": "context-only",
+      "context_trace": {
+        "context_budget_tokens": 936,
+        "estimated_tokens": 936,
+        "included_sources": [
+          {
+            "citation_id": "user:2d9f26d7c2b2ef37e81ecb1be5da2f691e5d2a33a1878fe6c9165c077d3bae72",
+            "kind": "user_assessment_evidence",
+            "source": "benchmark:sql_injection_guidance_and_scope",
+            "source_file": null,
+            "source_sha256": "2d9f26d7c2b2ef37e81ecb1be5da2f691e5d2a33a1878fe6c9165c077d3bae72",
+            "estimated_tokens": 130,
+            "truncated": false,
+            "excerpt": "{\n  \"benchmark_note\": \"No target source code, scan output, hostname, or software version was supplied.\"\n}"
+          },
+          {
+            "citation_id": "wiki:concepts/SQL_Injection_Prevention_Cheat_Sheet.md#7c2437188b66",
+            "kind": "wiki_source",
+            "source": "wiki",
+            "title": "SQL Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "concepts/SQL_Injection_Prevention_Cheat_Sheet.md",
+            "source_sha256": "7c2437188b663040b0401f2a3128698c947cdcef2867aa5ec056dcd74f940a1d",
+            "estimated_tokens": 125,
+            "excerpt": "---\npage_type: \"source_record\"",
+            "truncated": true,
+            "doc_ids": [
+              "SQL_Injection_Prevention_Cheat_Sheet"
+            ]
+          },
+          {
+            "citation_id": "wiki:concepts/sql-injection-vulnerability-synthesis-a1aec06ab5a9.md#b36f866202e2",
+            "kind": "wiki",
+            "source": "wiki",
+            "title": "SQL Injection Vulnerability",
+            "source_file": "concepts/sql-injection-vulnerability-synthesis-a1aec06ab5a9.md",
+            "source_sha256": "b36f866202e2bbe629db2397fbceaad9d50829775a9f159b67a88756c8e867eb",
+            "estimated_tokens": 126,
+            "excerpt": "# SQL Injection Vulnerability",
+            "truncated": true,
+            "doc_ids": [
+              "CWE-89"
+            ]
+          },
+          {
+            "citation_id": "wiki:weaknesses/CWE-89.md#bc4f9500451e",
+            "kind": "wiki_source",
+            "source": "wiki",
+            "title": "Improper Neutralization of Special Elements used in an SQL Command",
+            "source_file": "weaknesses/CWE-89.md",
+            "source_sha256": "bc4f9500451e319f0068b88641d446cf0a326c58fe36a130c446082c2621afc0",
+            "estimated_tokens": 126,
+            "excerpt": "source: \"cwe\"\ndoc_id: \"CWE-89\"\n- **Record ID:** `CWE-89`\n- **Source:** `cwe`",
+            "truncated": true,
+            "doc_ids": [
+              "CWE-89"
+            ]
+          },
+          {
+            "citation_id": "SQL_Injection_Prevention_Cheat_Sheet",
+            "kind": "archive",
+            "source": "owasp",
+            "domain": "",
+            "title": "SQL Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "staging/owasp/20261220T031541Z/site/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+            "source_sha256": "c62c30b8acf040edd376ccad5f4f240de3956aa0cc200a1f9850ef84502b8bc1",
+            "retrieval_rank": 2,
+            "retrieval_score": -15.605480719916923,
+            "retrieval_method": "expansion",
+            "matched_query": "SQL injection prevention",
+            "estimated_tokens": 138,
+            "excerpt": "SQL Injection Prevention - OWASP Cheat Sheet Series Skip \n[ARCHIVE EXCERPT TRUNCATED TO FIT CONTEXT BUDGET]",
+            "truncated": true
+          },
+          {
+            "citation_id": "Injection_Prevention_Cheat_Sheet",
+            "kind": "archive",
+            "source": "owasp",
+            "domain": "",
+            "title": "Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "staging/owasp/20261220T031541Z/site/cheatsheets/Injection_Prevention_Cheat_Sheet.html",
+            "source_sha256": "41ffd45fc7263025f32baeb7a04a35e5d303ad1f67d42f2835212bb8e32ca95b",
+            "retrieval_rank": 1,
+            "retrieval_score": -18.376354549095584,
+            "retrieval_method": "expansion",
+            "matched_query": "SQL injection prevention",
+            "estimated_tokens": 137,
+            "excerpt": "Injection Prevention - OWASP Cheat Sheet Series Skip to content In\n[ARCHIVE EXCERPT TRUNCATED TO FIT CONTEXT BUDGET]",
+            "truncated": true
+          },
+          {
+            "citation_id": "Server_Side_Template_Injection_Prevention_Cheat_Sheet",
+            "kind": "archive",
+            "source": "owasp",
+            "domain": "",
+            "title": "Server Side Template Injection Prevention - OWASP Cheat Sheet Series",
+            "source_file": "staging/owasp/20261220T031541Z/site/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.html",
+            "source_sha256": "b47f59d78b5ca53f8bbf16b60f503ee06904464b87cfab2b2fabe709e98e0b3d",
+            "retrieval_rank": 5,
+            "retrieval_score": -10.203454944520354,
+            "retrieval_method": "expansion",
+            "matched_query": "SQL injection prevention",
+            "estimated_tokens": 136,
+            "excerpt": "\n[ARCHIVE EXCERPT TRUNCATED TO FIT CONTEXT BUDGET]",
+            "truncated": true
+          }
+        ],
+        "omitted_sources": []
+      },
+      "scores": {
+        "context_evidence_completeness": 1.0,
+        "citation_support_rate_structural": null,
+        "uncertainty_handling_proxy": null,
+        "manual_review": {
+          "factual_correctness_0_to_2": null,
+          "citation_entailment_0_to_2": null,
+          "answer_completeness_0_to_2": null,
+          "uncertainty_handling_0_to_2": null
+        }
+      }
+    }
+  ]
+}
