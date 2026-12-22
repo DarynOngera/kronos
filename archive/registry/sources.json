@@ -1,0 +1,47 @@
+{
+  "nvd_recent": {
+    "name": "NIST National Vulnerability Database - Recent",
+    "category": "nvd",
+    "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-recent.json.gz",
+    "filename": "nvd-recent.json.gz",
+    "format": "gzip-json",
+    "license": "NIST public data",
+    "description": "Recently published CVE records."
+  },
+  "nvd_modified": {
+    "name": "NIST National Vulnerability Database - Modified",
+    "category": "nvd",
+    "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-modified.json.gz",
+    "filename": "nvd-modified.json.gz",
+    "format": "gzip-json",
+    "license": "NIST public data",
+    "description": "Recently modified CVE records."
+  },
+  "cwe": {
+    "name": "MITRE Common Weakness Enumeration",
+    "category": "cwe",
+    "url": "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip",
+    "filename": "cwe-latest.xml.zip",
+    "format": "zip-xml",
+    "license": "MITRE CWE terms",
+    "description": "Official CWE weakness catalogue."
+  },
+  "attack": {
+    "name": "MITRE ATT&CK STIX 2.1",
+    "category": "attack",
+    "url": "https://github.com/mitre-attack/attack-stix-data/archive/refs/tags/v20.1.zip",
+    "filename": "attack-stix-v20.1.zip",
+    "format": "zip-stix",
+    "license": "MITRE ATT&CK terms",
+    "description": "Version-pinned ATT&CK STIX data."
+  },
+  "owasp": {
+    "name": "OWASP Cheat Sheet Series",
+    "category": "owasp",
+    "url": "https://cheatsheetseries.owasp.org/bundle.zip",
+    "filename": "owasp-cheatsheets.zip",
+    "format": "zip-html",
+    "license": "CC-BY-SA-4.0",
+    "description": "Offline OWASP Cheat Sheet Series."
+  }
+}

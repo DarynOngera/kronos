@@ -1,0 +1,9 @@
+{
+  "assessment_name": "Local Security Assessment",
+  "authorization": "UNCONFIGURED",
+  "targets": [],
+  "excluded_targets": [],
+  "allowed_domains": [],
+  "allowed_networks": [],
+  "active_testing_enabled": false
+}

@@ -1,0 +1,30 @@
+{
+  "default": "qwen3.5:4b",
+  "roles": {
+    "general": "qwen3.5:4b",
+    "coding": "qwen2.5-coder:7b-instruct",
+    "reasoning": "deepseek-r1:8b",
+    "baseline": "qwen2.5:7b",
+    "security": "foundation-sec:1.1"
+  },
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "timeout": 600,
+    "keep_alive": "1m"
+  },
+  "context_sizes": {
+    "general": 2048,
+    "coding": 4096,
+    "reasoning": 4096,
+    "baseline": 4096,
+    "security": 2048
+  },
+  "thinking": {
+    "general": false,
+    "coding": false,
+    "reasoning": true,
+    "baseline": false,
+    "security": false
+  },
+  "num_predict": 512
+}

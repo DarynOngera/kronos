@@ -1,0 +1,27 @@
+benchmarks/
+evidence/
+logs/
+evidence/
+models/foundation-sec/
+
+# Generated security intelligence data
+archive/raw/
+archive/staging/
+archive/index/
+archive/normalized/documents.jsonl
+
+# Local runtime data
+*.db
+*.db-shm
+*.db-wal
+
+# Generated security intelligence data
+/archive/raw/
+/archive/staging/
+/archive/index/
+/archive/normalized/documents.jsonl
+
+# Local runtime data
+*.db
+*.db-shm
+*.db-wal

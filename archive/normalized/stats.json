@@ -1,0 +1,10 @@
+{
+  "total_documents": 43044,
+  "by_source": {
+    "nvd": 9877,
+    "cwe": 1048,
+    "mitre-attack": 31975,
+    "owasp": 144
+  },
+  "output": "normalized/documents.jsonl"
+}
