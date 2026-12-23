@@ -15,11 +15,14 @@ def main(argv=None):
     parser.add_argument("--scope", default="config/scope.json")
     parser.add_argument("--role", default="general")
     parser.add_argument("--profile", choices=("web_baseline", "web_active_safe"), default="web_baseline")
+    parser.add_argument("--model-analysis", action="store_true",
+                        help="send collected evidence to the configured local model for advisory analysis")
     args = parser.parse_args(argv)
     try:
         result = run_passive_assessment(
             assessment_id=args.assessment_id, target=args.target, url=args.url,
-            objective=args.objective, scope_path=args.scope, role=args.role, profile=args.profile)
+            objective=args.objective, scope_path=args.scope, role=args.role,
+            profile=args.profile, model_analysis=args.model_analysis)
     except Exception as exc:
         parser.exit(2, f"KRONOS assessment denied or failed: {exc}\n")
     print(json.dumps({"json_report": result["json_report"],

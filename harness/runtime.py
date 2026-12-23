@@ -57,19 +57,23 @@ class HarnessRuntime:
                          payload={"target": target, "role": role})
         return session
 
-    def ask(self, session_id, text, *, role=None):
+    def ask(self, session_id, text, *, role=None, include_tools=True, include_history=True,
+            context_size=None):
         session = self.sessions.get(session_id)
         if session["status"] != "active":
             raise RuntimeError(f"Session is not active: {session['status']}")
         self.sessions.append_message(session_id, "user", text)
         route = self.models.route(role or session["role"])
+        effective_context_size = int(context_size or route["context_size"])
+        history = (self.sessions.messages(session_id) if include_history else
+                   [{"role": "user", "content": text}])
         messages = [{"role": "system", "content":
                      f"Assessment: {session['assessment_id']}\nObjective: {session['objective']}\n"
                      f"Declared target: {session['target'] or 'none'}"},
-                    *self.sessions.messages(session_id)]
+                    *history]
         context = self.context.assemble(
-            messages, context_size=route["context_size"],
-            tool_schemas=self.tools.schemas())
+            messages, context_size=effective_context_size,
+            tool_schemas=self.tools.schemas() if include_tools else ())
         provider = self.providers.get(route["provider"])
         self.events.emit("model.requested", assessment_id=session["assessment_id"],
                          session_id=session_id, payload={"provider": route["provider"],
@@ -77,7 +81,7 @@ class HarnessRuntime:
         try:
             result = provider.complete(context["messages"], role=route["role"], model=route["model"],
                                        options={"system": context["system"],
-                                                "num_ctx": route["context_size"]})
+                                                "num_ctx": effective_context_size})
         except Exception as exc:
             self.events.emit("model.failed", assessment_id=session["assessment_id"],
                              session_id=session_id, payload={"error": str(exc)})
@@ -89,7 +93,7 @@ class HarnessRuntime:
                          session_id=session_id, payload={"provider": result["provider"],
                          "model": result["model"], "metrics": result.get("metrics", {})})
         return {**result, "context": {"estimated_tokens": context["estimated_tokens"],
-                                       "context_size": context["context_size"]}}
+                                       "context_size": effective_context_size}}
 
     def create_task(self, session_id, *, max_steps=8, state=None):
         session = self.sessions.get(session_id)

@@ -72,7 +72,7 @@ The initial local state uses SQLite under `state/kronos.db`; the append-only eve
 
 ## First lab workflow
 
-The workflow supports target-selected `web_baseline` and scope-gated `web_active_safe` profiles against authorized targets. HTTP targets receive header/CORS checks and HTTPS also receives TLS inspection. The active-safe profile adds one inert query reflection check. No profile attempts authentication, mutates data, fuzzes inputs or follows redirects. Findings are inferred leads, not confirmed vulnerabilities. The repository ships an example lab scope file, but the live default remains unconfigured and disabled. Operators must deliberately copy/edit scope configuration before a request is allowed.
+The workflow supports target-selected `web_baseline` and scope-gated `web_active_safe` profiles against authorized targets. HTTP targets receive header/CORS checks and HTTPS also receives TLS inspection. The active-safe profile adds one inert query reflection check. `--model-analysis` sends collected observations and results to the configured local model for advisory assessment, records provider/model metadata and stores the response as evidence. Model analysis is separate from observed results and does not authorize tool execution. No profile attempts authentication, mutates data, fuzzes inputs or follows redirects. Findings are inferred leads, not confirmed vulnerabilities. The repository ships an example lab scope file, but the live default remains unconfigured and disabled. Operators must deliberately copy/edit scope configuration before a request is allowed.
 
 ## Test contract
 

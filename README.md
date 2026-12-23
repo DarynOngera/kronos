@@ -173,14 +173,18 @@ ID and ports, then run:
 cp config/lab-scope.example.json config/local-lab-scope.json
 python3 -m harness --scope config/local-lab-scope.json \
   --assessment-id local-lab-assessment --target localhost \
-  --url http://localhost:8080
+  --url http://localhost:8080 --profile web_active_safe --model-analysis --role general
 ```
 
 The command requires the selected local service to be running and in scope. To
 run the active safe profile, explicitly enable `active_testing_enabled` in the
-reviewed local scope and add `--profile web_active_safe`. It
-records the response as content-addressed evidence and writes Markdown and JSON
-reports under `reports/`. Intrusive operations require active testing and an
+reviewed local scope. `--model-analysis` sends the collected evidence to the
+configured local Ollama model for advisory analysis; the selected `--role`
+chooses the model (for example, `general` or `security`). KRONOS records model
+and provider details in the report and keeps model analysis separate from
+observations and inferred findings. Ollama must be running and the configured
+model must be installed. The workflow records responses as content-addressed
+evidence and writes Markdown and JSON reports under `reports/`. Intrusive operations require active testing and an
 explicit one-time approval. Registered local tools are selected by URL scheme
 and preflighted against scope; this is not arbitrary shell or external binary
 discovery.
