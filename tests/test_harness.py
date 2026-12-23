@@ -34,13 +34,15 @@ class HarnessTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def write_scope(self, *, port=None, authorization="AUTHORIZED", assessment_id="lab-1"):
+    def write_scope(self, *, port=None, authorization="AUTHORIZED", assessment_id="lab-1",
+                    active_testing_enabled=False):
         config = {"assessment_id": assessment_id, "authorization": authorization,
                   "targets": ["localhost", "127.0.0.1", "::1"],
                   "excluded_targets": [], "allowed_domains": ["localhost"],
                   "allowed_networks": ["127.0.0.0/8", "::1/128"],
                   "allowed_protocols": ["http", "https"],
-                  "allowed_ports": [port or 80, 443], "active_testing_enabled": False}
+                  "allowed_ports": [port or 80, 443],
+                  "active_testing_enabled": active_testing_enabled}
         path = self.root / "scope.json"
         path.write_text(json.dumps(config))
         return path
@@ -98,14 +100,20 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(runtime.sessions.messages(session["session_id"])[-1]["role"], "assistant")
 
     def test_tool_profile_selects_checks_from_target_scheme(self):
-        runtime = HarnessRuntime(root=self.root, scope_path=self.write_scope())
+        runtime = HarnessRuntime(root=self.root, scope_path=self.write_scope(port=8080))
         session = runtime.create_session("lab-1", "inspect web target", target="localhost")
         http_tools = {item["name"] for item in runtime.available_tools(
             session["session_id"], "http://localhost:8080/")}
         https_tools = {item["name"] for item in runtime.available_tools(
             session["session_id"], "https://localhost:8443/")}
+        active = runtime.available_tools(session["session_id"], "http://localhost:8080/",
+                                         profile="web_active_safe")
         self.assertEqual(http_tools, {"inspect_http_headers", "inspect_cors"})
         self.assertEqual(https_tools, {"inspect_http_headers", "inspect_cors", "inspect_tls"})
+        self.assertEqual({item["name"] for item in active},
+                         {"inspect_http_headers", "inspect_cors", "test_reflected_marker"})
+        self.assertEqual({item["name"] for item in active if item["status"] == "denied"},
+                         {"test_reflected_marker"})
 
     def test_policy_rejects_unconfigured_or_wrong_assessment(self):
         path = self.write_scope(authorization="UNCONFIGURED")
@@ -201,6 +209,45 @@ class HarnessTests(unittest.TestCase):
         self.assertTrue(Path(result["json_report"]).is_file())
         self.assertTrue(Path(result["markdown_report"]).is_file())
         self.assertEqual(opener.timeout, 5)
+
+    def test_active_profile_requires_scope_flag_and_reports_reflection_as_inferred(self):
+        class Response:
+            status = 200
+            headers = {}
+            def __init__(self, request):
+                self.body = request.full_url.split("kronos_reflection_probe=")[-1].encode()
+            def read(self, size):
+                return self.body[:size]
+            def close(self):
+                pass
+
+        class Opener:
+            def __init__(self):
+                self.methods = []
+            def open(self, request, timeout):
+                self.methods.append(request.get_method())
+                return Response(request)
+
+        opener = Opener()
+        scope = self.write_scope(port=8080)
+        with patch("harness.tools.build_opener", return_value=opener):
+            with self.assertRaisesRegex(PolicyDenied, "Profile preflight denied"):
+                run_passive_assessment(assessment_id="lab-1", target="localhost",
+                                       url="http://localhost:8080/", objective="test reflection",
+                                       scope_path=scope, root=self.root, profile="web_active_safe")
+        self.assertEqual(opener.methods, [])
+
+        scope = self.write_scope(port=8080, active_testing_enabled=True)
+        with patch("harness.tools.build_opener", return_value=opener):
+            result = run_passive_assessment(assessment_id="lab-1", target="localhost",
+                                            url="http://localhost:8080/", objective="test reflection",
+                                            scope_path=scope, root=self.root, profile="web_active_safe")
+        self.assertEqual(opener.methods, ["HEAD", "OPTIONS", "GET"])
+        reflected = [item for item in result["report"]["findings"]
+                     if item["title"] == "Review reflected input handling"]
+        self.assertEqual(len(reflected), 1)
+        self.assertEqual(reflected[0]["classification"], "Inferred")
+        self.assertIn("does not establish XSS", reflected[0]["claim"])
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Bounded passive assessment workflow for an authorized lab target."""
+"""Scope-gated web assessment workflow for an authorized target."""
 
 import json
 import re
@@ -13,6 +13,7 @@ def build_passive_report(profile_result, *, assessment_id, target, objective):
     headers = by_tool.get("inspect_http_headers", {}).get("result", {})
     cors = by_tool.get("inspect_cors", {}).get("result", {})
     tls = by_tool.get("inspect_tls", {}).get("result", {})
+    reflection = by_tool.get("test_reflected_marker", {}).get("result", {})
     observations, findings = [], []
     evidence = [item["evidence"] for item in results]
     if headers:
@@ -63,6 +64,17 @@ def build_passive_report(profile_result, *, assessment_id, target, objective):
                              "claim": f"The endpoint negotiated {tls['tls_version']}.",
                              "evidence": by_tool["inspect_tls"]["evidence"],
                              "verification": "Confirm compatibility requirements and server TLS policy."})
+    if reflection:
+        observations.append({"classification": "Observed",
+                             "claim": ("The inert query marker was reflected in the bounded response body."
+                                       if reflection["reflected"] else
+                                       "The inert query marker was not found in the bounded response body."),
+                             "evidence": by_tool["test_reflected_marker"]["evidence"]})
+        if reflection["reflected"]:
+            findings.append({"classification": "Inferred", "title": "Review reflected input handling",
+                             "claim": "The endpoint returned a unique query marker in its response body; this alone does not establish XSS or another exploitable vulnerability.",
+                             "evidence": by_tool["test_reflected_marker"]["evidence"],
+                             "verification": "Review the reflection context and encoding with an authorized application test."})
     for item in profile_result["results"]:
         if item.get("status") == "failed":
             observations.append({"classification": "Unverified", "claim": f"{item['tool']} did not complete: {item['error']}"})
@@ -71,13 +83,14 @@ def build_passive_report(profile_result, *, assessment_id, target, objective):
         "assessment": {"assessment_id": assessment_id, "target": target, "objective": objective},
         "authorization": (results[0].get("policy") if results else
                           {"allowed": True, "reason": "tool actions passed KRONOS policy"}),
-        "methodology": [{"tool": name, "impact": "low", "profile": "passive"}
+        "methodology": [{"tool": name, "impact": ("medium" if name == "test_reflected_marker" else "low"),
+                         "profile": ("active" if name == "test_reflected_marker" else "passive")}
                         for name in profile_result["selected_tools"]],
         "assets": [{"target": target, "url": profile_result["target_url"]}],
         "findings": findings,
         "observations": observations,
         "evidence": evidence,
-        "limitations": ["Checks are bounded configuration observations, not exploit validation.",
+        "limitations": ["Checks are bounded observations, not exploit validation.",
                         "Inferred findings require application-specific review; absence of findings is not a security assurance."],
         "tool_manifest": [{"name": name, "version": "KRONOS native adapter"}
                           for name in profile_result["selected_tools"]],
@@ -87,14 +100,14 @@ def build_passive_report(profile_result, *, assessment_id, target, objective):
 
 def render_markdown(report):
     assessment = report["assessment"]
-    lines = ["# KRONOS Passive Web Assessment Report", "", "## Executive summary", "",
-             f"The selected passive web checks ran against `{assessment['target']}`.",
+    lines = ["# KRONOS Web Assessment Report", "", "## Executive summary", "",
+             f"The selected checks ran against `{assessment['target']}`.",
              "Potential configuration issues are classified as inferred and need validation.",
              "", "## Assessment identity", "",
              f"- Assessment: `{assessment['assessment_id']}`", f"- Target: `{assessment['target']}`",
              f"- Objective: {assessment['objective']}", "", "## Authorization and scope", "",
              f"- Policy result: {report['authorization']['reason']}", "", "## Methodology", ""]
-    lines.extend(f"- `{item['tool']}` (low impact, passive profile; five-second adapter timeout)."
+    lines.extend(f"- `{item['tool']}` ({item['impact']} impact, {item['profile']} profile; five-second adapter timeout)."
                  for item in report["methodology"])
     lines.extend(["", "## Assets assessed", "", f"- `{report['assets'][0]['url']}`.",
                   "", "## Findings", ""])
@@ -119,15 +132,15 @@ def render_markdown(report):
 
 
 def run_passive_assessment(*, assessment_id, target, url, objective,
-                           scope_path=None, root=None, role="general"):
+                           scope_path=None, root=None, role="general", profile="web_baseline"):
     runtime = HarnessRuntime(root=root, scope_path=scope_path)
     session = runtime.create_session(assessment_id, objective, target=target, role=role)
-    selected = runtime.available_tools(session["session_id"], url, profile="web_baseline")
+    selected = runtime.available_tools(session["session_id"], url, profile=profile)
     task = runtime.create_task(session["session_id"], max_steps=len(selected) + 1,
-                               state={"workflow": "web_baseline", "url": url,
+                               state={"workflow": profile, "url": url,
                                       "selected_tools": [item["name"] for item in selected]})
     profile_result = runtime.execute_profile(session["session_id"], url,
-                                             profile="web_baseline", task_id=task["task_id"])
+                                             profile=profile, task_id=task["task_id"])
     runtime.sessions.advance_task(task["task_id"], status="completed",
                                   state={"evidence": [item["evidence"] for item in profile_result["results"]
                                                        if item.get("status") == "completed"]})

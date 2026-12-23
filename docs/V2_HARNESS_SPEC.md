@@ -56,14 +56,15 @@ Initial tools:
 - `inspect_http_headers`: one HTTP `HEAD` request to an explicitly authorized HTTP(S) target; redirects are not followed; response headers and status are evidence. It is classified passive/low impact and uses a short timeout.
 - `inspect_cors`: one HTTP `OPTIONS` request with a fixed KRONOS probe origin; redirects are not followed. It records CORS response headers without sending application data.
 - `inspect_tls`: for HTTPS targets only, one verified TLS handshake that records negotiated protocol, cipher and certificate metadata.
+- `test_reflected_marker`: in the explicitly enabled `web_active_safe` profile, one GET request adds a unique inert query marker and examines at most 128 KiB of response body for reflection. A match is an inferred lead, not proof of XSS.
 
 No agent tool can execute arbitrary shell commands or pass model-generated command text to a process.
 
 ## Policy and approvals
 
-Scope remains disabled unless configuration says `authorization: AUTHORIZED`, names an assessment ID, and includes the exact target or a matching allowed domain/network. Exclusions take precedence. Assessment ID and target are checked independently for every execution. Passive tools require valid scope but do not require `active_testing_enabled`. Any future active or intrusive profile must require active testing to be explicitly enabled, validate ports/protocols and rate limits, and obtain a matching approval when impact is intrusive.
+Scope remains disabled unless configuration says `authorization: AUTHORIZED`, names an assessment ID, and includes the exact target or a matching allowed domain/network. Exclusions take precedence. Assessment ID and target are checked independently for every execution. Passive tools require valid scope but do not require `active_testing_enabled`. The `web_active_safe` profile requires active testing to be explicitly enabled. Registered tools are selected by target scheme and the whole profile is preflighted against policy before execution. Port/protocol and rate/concurrency limits apply; intrusive impact requires a matching one-time approval.
 
-“Permissive” means low-impact passive actions can run without an extra approval prompt after scope validation. It never converts an unauthorized target to authorized and does not auto-approve intrusive testing.
+“Permissive” means registered low and medium impact actions need no extra approval after scope validation; active profiles still require `active_testing_enabled`. It never converts an unauthorized target to authorized and does not auto-approve high-impact or intrusive testing.
 
 ## Persistence and events
 
@@ -71,7 +72,7 @@ The initial local state uses SQLite under `state/kronos.db`; the append-only eve
 
 ## First lab workflow
 
-The first workflow is a target-selected passive web baseline against an assessment target configured for a local lab. HTTP targets receive header and CORS checks; HTTPS also receives TLS inspection. It does not attempt authentication, mutate data, fuzz inputs, exploit vulnerabilities or follow redirects. Missing security headers, cookie flags and unsafe CORS behavior are reported as inferred items for manual validation, not confirmed vulnerabilities. The repository ships an example lab scope file, but the live default remains unconfigured and disabled. Operators must deliberately copy/edit scope configuration before a request is allowed.
+The workflow supports target-selected `web_baseline` and scope-gated `web_active_safe` profiles against authorized targets. HTTP targets receive header/CORS checks and HTTPS also receives TLS inspection. The active-safe profile adds one inert query reflection check. No profile attempts authentication, mutates data, fuzzes inputs or follows redirects. Findings are inferred leads, not confirmed vulnerabilities. The repository ships an example lab scope file, but the live default remains unconfigured and disabled. Operators must deliberately copy/edit scope configuration before a request is allowed.
 
 ## Test contract
 

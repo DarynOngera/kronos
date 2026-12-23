@@ -9,6 +9,7 @@ from harness.context import ContextManager
 from harness.events import EventStore
 from harness.executor import ExecutionLimiter
 from harness.evidence import EvidenceStore
+from harness.discovery import ToolDiscovery
 from harness.model_router import ModelRouter
 from harness.policy import PolicyEngine
 from harness.policy import PolicyDenied
@@ -42,6 +43,7 @@ class HarnessRuntime:
         self.tools = tools or ToolRegistry()
         if tools is None:
             register_default_tools(self.tools)
+        self.discovery = ToolDiscovery(self.tools, self.policy)
 
     def create_session(self, assessment_id, objective, *, target=None, role="general"):
         if not isinstance(assessment_id, str) or not assessment_id.strip():
@@ -156,14 +158,23 @@ class HarnessRuntime:
         session = self.sessions.get(session_id)
         if session["status"] != "active":
             raise RuntimeError(f"Session is not active: {session['status']}")
-        return [{"name": tool.name, "description": tool.description,
-                 "impact": tool.impact, "profile": tool.profile}
-                for tool in self.tools.select_for_target(profile, target_url)]
+        plan = self.discovery.discover(session, target_url, profile=profile)
+        return [{**item, "name": item["tool"],
+                 "description": self.tools.get(item["tool"]).description} for item in plan]
 
     def execute_profile(self, session_id, target_url, *, profile="web_baseline", task_id=None):
-        selected = self.tools.select_for_target(profile, target_url)
+        session = self.sessions.get(session_id)
+        plan = self.discovery.discover(session, target_url, profile=profile)
+        denied = [item for item in plan if item["status"] != "ready"]
+        if denied:
+            reason = "; ".join(f"{item['tool']}: {item['reason']}" for item in denied)
+            self.events.emit("policy.denied", assessment_id=session["assessment_id"],
+                             session_id=session_id, task_id=task_id,
+                             payload={"profile": profile, "reason": reason})
+            raise PolicyDenied(f"Profile preflight denied: {reason}")
         results = []
-        for tool in selected:
+        for item in plan:
+            tool = self.tools.get(item["tool"])
             try:
                 results.append(self.execute_tool(session_id, tool.name,
                                                  {"url": target_url}, task_id=task_id))
@@ -172,7 +183,7 @@ class HarnessRuntime:
             except Exception as exc:
                 results.append({"tool": tool.name, "status": "failed", "error": str(exc)})
         return {"profile": profile, "target_url": target_url,
-                "selected_tools": [tool.name for tool in selected], "results": results}
+                "selected_tools": [item["tool"] for item in plan], "results": results}
 
     def cancel_session(self, session_id):
         session = self.sessions.get(session_id)

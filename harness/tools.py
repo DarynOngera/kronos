@@ -4,8 +4,9 @@ from datetime import datetime, timezone
 import socket
 import ssl
 import time
+import secrets
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from core.retrieval import retrieve
@@ -121,6 +122,41 @@ class InspectTls:
             raise ToolExecutionError(f"TLS inspection failed: {exc}") from exc
 
 
+class TestReflectedMarker:
+    """Send a harmless inert marker with GET and check whether it is reflected."""
+
+    def __call__(self, session, arguments, *, timeout_seconds):
+        parsed = urlsplit(arguments["url"])
+        marker = "KRONOS_REFLECTION_" + secrets.token_hex(8)
+        query = parse_qsl(parsed.query, keep_blank_values=True)
+        query.append(("kronos_reflection_probe", marker))
+        request_url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path or "/",
+                                  urlencode(query), ""))
+        request = Request(request_url, method="GET",
+                          headers={"User-Agent": "KRONOS/2 authorized-reflection-check"})
+        opener = build_opener(ProxyHandler({}), _NoRedirect())
+        started = time.monotonic()
+        try:
+            response = opener.open(request, timeout=timeout_seconds)
+            status = response.status
+            body = response.read(128 * 1024 + 1)
+            response.close()
+        except HTTPError as response:
+            status = response.code
+            body = response.read(128 * 1024 + 1)
+            response.close()
+        except (URLError, TimeoutError, OSError) as exc:
+            raise ToolExecutionError(f"Reflection marker check failed: {exc}") from exc
+        truncated = len(body) > 128 * 1024
+        body = body[:128 * 1024].decode("utf-8", errors="replace")
+        return {"url": request_url, "method": "GET", "status": status,
+                "marker": marker, "reflected": marker in body,
+                "body_bytes_examined": len(body.encode("utf-8")), "body_truncated": truncated,
+                "duration_ms": round((time.monotonic() - started) * 1000, 2),
+                "observed_at": datetime.now(timezone.utc).isoformat(),
+                "classification": "Observed"}
+
+
 def register_default_tools(registry):
     registry.register(Tool(
         name="search_archive", description="Search the local KRONOS archive without network execution.",
@@ -190,4 +226,23 @@ def register_default_tools(registry):
             "additionalProperties": False},
         impact="low", profile="passive", timeout_seconds=5,
         scope_required=True, target_schemes=("https",)))
+    registry.register(Tool(
+        name="test_reflected_marker", description="Send an inert unique GET query marker and check response reflection.",
+        schema={"type": "object", "properties": {
+            "url": {"type": "string", "minLength": 8, "maxLength": 2048}},
+            "required": ["url"], "additionalProperties": False},
+        adapter=TestReflectedMarker(),
+        output_schema={"type": "object", "properties": {
+            "url": {"type": "string"}, "method": {"type": "string"}, "status": {"type": "integer"},
+            "marker": {"type": "string"}, "reflected": {"type": "boolean"},
+            "body_bytes_examined": {"type": "integer"}, "body_truncated": {"type": "boolean"},
+            "duration_ms": {"type": "number"}, "observed_at": {"type": "string"},
+            "classification": {"type": "string"}},
+            "required": ["url", "method", "status", "marker", "reflected", "body_bytes_examined",
+                         "body_truncated", "duration_ms", "observed_at", "classification"],
+            "additionalProperties": False},
+        impact="medium", profile="active", timeout_seconds=5,
+        scope_required=True, target_schemes=("http", "https")))
     registry.register_profile("web_baseline", ("inspect_http_headers", "inspect_cors", "inspect_tls"))
+    registry.register_profile("web_active_safe", ("inspect_http_headers", "inspect_cors",
+                                                   "inspect_tls", "test_reflected_marker"))

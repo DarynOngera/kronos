@@ -158,6 +158,13 @@ concurrent request and a persistent per-target rate limit. The local archive
 search tool is also available to the runtime. See
 [the harness contract](docs/V2_HARNESS_SPEC.md).
 
+The `web_active_safe` profile adds a bounded reflected-input check: it sends one
+GET request with a unique inert query marker and examines at most 128 KiB of the
+response body. A reflection is an inferred lead, not proof of XSS. This profile
+is available only when the authorized scope sets `active_testing_enabled` to
+`true`; discovery reports policy status before any profile tool runs. More
+intrusive registered checks require a matching one-time operator approval.
+
 Scope remains disabled in `config/scope.json`. For a deliberately local lab,
 copy `config/lab-scope.example.json` to a separate file, review its assessment
 ID and ports, then run:
@@ -169,10 +176,14 @@ python3 -m harness --scope config/local-lab-scope.json \
   --url http://localhost:8080
 ```
 
-The command requires the selected local service to be running and in scope. It
+The command requires the selected local service to be running and in scope. To
+run the active safe profile, explicitly enable `active_testing_enabled` in the
+reviewed local scope and add `--profile web_active_safe`. It
 records the response as content-addressed evidence and writes Markdown and JSON
 reports under `reports/`. Intrusive operations require active testing and an
-explicit one-time approval; no intrusive tool is registered by this workflow.
+explicit one-time approval. Registered local tools are selected by URL scheme
+and preflighted against scope; this is not arbitrary shell or external binary
+discovery.
 
 To collect and prepare archive snapshots before building the local index, run:
 

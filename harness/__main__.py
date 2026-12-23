@@ -1,4 +1,4 @@
-"""Run the initial bounded KRONOS local lab workflow."""
+"""Run a scope-gated KRONOS web assessment profile."""
 
 import argparse
 import json
@@ -7,18 +7,19 @@ from workflows.assessment import run_passive_assessment
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Run one authorized passive KRONOS lab check")
+    parser = argparse.ArgumentParser(description="Run an authorized KRONOS web assessment profile")
     parser.add_argument("--assessment-id", required=True)
     parser.add_argument("--target", required=True)
     parser.add_argument("--url", required=True)
     parser.add_argument("--objective", default="Passively inspect HTTP response headers")
     parser.add_argument("--scope", default="config/scope.json")
     parser.add_argument("--role", default="general")
+    parser.add_argument("--profile", choices=("web_baseline", "web_active_safe"), default="web_baseline")
     args = parser.parse_args(argv)
     try:
         result = run_passive_assessment(
             assessment_id=args.assessment_id, target=args.target, url=args.url,
-            objective=args.objective, scope_path=args.scope, role=args.role)
+            objective=args.objective, scope_path=args.scope, role=args.role, profile=args.profile)
     except Exception as exc:
         parser.exit(2, f"KRONOS assessment denied or failed: {exc}\n")
     print(json.dumps({"json_report": result["json_report"],

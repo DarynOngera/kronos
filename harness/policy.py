@@ -42,7 +42,8 @@ class PolicyEngine:
         return config
 
     def authorize(self, *, assessment_id, target=None, tool_name, arguments,
-                  impact="low", profile="passive", scope_required=True):
+                  impact="low", profile="passive", scope_required=True,
+                  consume_approval=True):
         config = self._load()
         if not scope_required:
             return {"allowed": True, "reason": "read-only local tool", "approval_required": False}
@@ -85,8 +86,9 @@ class PolicyEngine:
         if requires_approval:
             if not config.get("active_testing_enabled", False):
                 raise PolicyDenied("Intrusive actions require active testing to be enabled")
-            if self.approvals is None or not self.approvals.consume(
-                    assessment_id, tool_name, target, arguments):
+            approval_check = (self.approvals.consume if consume_approval else
+                              self.approvals.available) if self.approvals is not None else None
+            if approval_check is None or not approval_check(assessment_id, tool_name, target, arguments):
                 raise PolicyDenied("A matching one-time operator approval is required")
         try:
             max_concurrent = int(config.get("max_concurrent", 1))

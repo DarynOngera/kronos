@@ -58,3 +58,11 @@ class ApprovalManager:
                 return False
             db.execute("UPDATE approvals SET consumed=1 WHERE approval_id=?", (row[0],))
             return True
+
+    def available(self, assessment_id, tool_name, target, arguments):
+        digest = request_digest(tool_name, target, arguments)
+        with _connection(self.db_path) as db:
+            row = db.execute("SELECT 1 FROM approvals WHERE assessment_id=? AND tool_name=? "
+                             "AND target=? AND request_digest=? AND consumed=0 LIMIT 1",
+                             (assessment_id, tool_name, target, digest)).fetchone()
+        return row is not None
