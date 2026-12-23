@@ -7,44 +7,114 @@ from pathlib import Path
 from harness.runtime import HarnessRuntime
 
 
-def build_passive_report(result, *, assessment_id, target, objective):
-    observed = result["result"]
+def build_passive_report(profile_result, *, assessment_id, target, objective):
+    results = [item for item in profile_result["results"] if item.get("status") == "completed"]
+    by_tool = {item["tool"]: item for item in results}
+    headers = by_tool.get("inspect_http_headers", {}).get("result", {})
+    cors = by_tool.get("inspect_cors", {}).get("result", {})
+    tls = by_tool.get("inspect_tls", {}).get("result", {})
+    observations, findings = [], []
+    evidence = [item["evidence"] for item in results]
+    if headers:
+        observations.append({"classification": "Observed",
+                             "claim": f"HTTP HEAD returned status {headers['status']} with {len(headers['headers'])} response headers.",
+                             "evidence": by_tool["inspect_http_headers"]["evidence"]})
+        header_map = {key.casefold(): value for key, value in headers["headers"]}
+        required_headers = ["content-security-policy", "x-content-type-options",
+                            "referrer-policy", "permissions-policy"]
+        if profile_result["target_url"].casefold().startswith("https://"):
+            required_headers.append("strict-transport-security")
+        for name in required_headers:
+            if name not in header_map:
+                findings.append({"classification": "Inferred", "title": f"Review missing {name}",
+                                 "claim": f"The response did not include {name}; determine whether this control is appropriate for the application.",
+                                 "evidence": by_tool["inspect_http_headers"]["evidence"],
+                                 "verification": "Review application behavior and deployment requirements before treating this as a vulnerability."})
+        for key, value in headers["headers"]:
+            if key.casefold() == "set-cookie":
+                lowered = value.casefold()
+                missing = [flag for flag in ("secure", "httponly", "samesite") if flag not in lowered]
+                if missing:
+                    findings.append({"classification": "Inferred", "title": "Review cookie attributes",
+                                     "claim": f"A Set-Cookie response omitted attributes: {', '.join(missing)}.",
+                                     "evidence": by_tool["inspect_http_headers"]["evidence"],
+                                     "verification": "Check cookie purpose, browser requirements and application session handling."})
+    if cors:
+        observations.append({"classification": "Observed",
+                             "claim": f"OPTIONS returned status {cors['status']} and Access-Control-Allow-Origin {cors['allow_origin'] or '(absent)'}.",
+                             "evidence": by_tool["inspect_cors"]["evidence"]})
+        if (cors.get("allow_origin") == "https://kronos-assessment.invalid" and
+                cors.get("allow_credentials", "").casefold() == "true"):
+            findings.append({"classification": "Inferred", "title": "Review credentialed CORS origin handling",
+                             "claim": "The response reflected the KRONOS probe origin while allowing credentials.",
+                             "evidence": by_tool["inspect_cors"]["evidence"],
+                             "verification": "Verify that origin matching uses a strict trusted-origin allowlist and test with authorized application accounts."})
+        if "TRACE" in {method.strip().upper() for method in cors.get("http_allow", "").split(",")}:
+            findings.append({"classification": "Inferred", "title": "Review TRACE method exposure",
+                             "claim": "The OPTIONS response advertised the TRACE method.",
+                             "evidence": by_tool["inspect_cors"]["evidence"],
+                             "verification": "Confirm the method is reachable and needed; review proxy and server configuration."})
+    if tls:
+        observations.append({"classification": "Observed",
+                             "claim": f"TLS negotiation used {tls['tls_version']} with cipher {tls['cipher']}.",
+                             "evidence": by_tool["inspect_tls"]["evidence"]})
+        if tls["tls_version"] in {"TLSv1", "TLSv1.1"}:
+            findings.append({"classification": "Inferred", "title": "Review legacy TLS version",
+                             "claim": f"The endpoint negotiated {tls['tls_version']}.",
+                             "evidence": by_tool["inspect_tls"]["evidence"],
+                             "verification": "Confirm compatibility requirements and server TLS policy."})
+    for item in profile_result["results"]:
+        if item.get("status") == "failed":
+            observations.append({"classification": "Unverified", "claim": f"{item['tool']} did not complete: {item['error']}"})
     return {
         "schema_version": 1,
         "assessment": {"assessment_id": assessment_id, "target": target, "objective": objective},
-        "authorization": result["policy"],
-        "methodology": [{"tool": "inspect_http_headers", "method": "HTTP HEAD",
-                         "impact": "low", "redirects_followed": 0}],
-        "assets": [{"target": target, "url": observed["url"], "status": observed["status"]}],
-        "findings": [],
-        "observations": [{"classification": "Observed", "claim":
-                           f"The endpoint returned HTTP status {observed['status']} and {len(observed['headers'])} response headers.",
-                           "evidence": result["evidence"]}],
-        "evidence": [result["evidence"]],
-        "limitations": ["One HTTP HEAD request was made; response bodies and application behavior were not tested.",
-                        "No active vulnerability tests were run; an empty findings list is not a security assurance."],
-        "tool_manifest": [{"name": "inspect_http_headers", "version": "KRONOS native adapter"}],
+        "authorization": (results[0].get("policy") if results else
+                          {"allowed": True, "reason": "tool actions passed KRONOS policy"}),
+        "methodology": [{"tool": name, "impact": "low", "profile": "passive"}
+                        for name in profile_result["selected_tools"]],
+        "assets": [{"target": target, "url": profile_result["target_url"]}],
+        "findings": findings,
+        "observations": observations,
+        "evidence": evidence,
+        "limitations": ["Checks are bounded configuration observations, not exploit validation.",
+                        "Inferred findings require application-specific review; absence of findings is not a security assurance."],
+        "tool_manifest": [{"name": name, "version": "KRONOS native adapter"}
+                          for name in profile_result["selected_tools"]],
         "model_manifest": [],
     }
 
 
 def render_markdown(report):
     assessment = report["assessment"]
-    lines = ["# KRONOS Passive Assessment Report", "", "## Executive summary", "",
-             f"A bounded passive header inspection was completed for `{assessment['target']}`.",
-             "No active vulnerability tests were run.", "", "## Assessment identity", "",
+    lines = ["# KRONOS Passive Web Assessment Report", "", "## Executive summary", "",
+             f"The selected passive web checks ran against `{assessment['target']}`.",
+             "Potential configuration issues are classified as inferred and need validation.",
+             "", "## Assessment identity", "",
              f"- Assessment: `{assessment['assessment_id']}`", f"- Target: `{assessment['target']}`",
              f"- Objective: {assessment['objective']}", "", "## Authorization and scope", "",
-             f"- Policy result: {report['authorization']['reason']}", "", "## Methodology", "",
-             "- One HTTP HEAD request; redirects disabled; five-second adapter timeout.", "",
-             "## Assets assessed", "", f"- `{report['assets'][0]['url']}` returned HTTP {report['assets'][0]['status']}.",
-             "", "## Findings", "", "No confirmed vulnerabilities were produced by this passive workflow.",
-             "", "## Observations", "", f"- **Observed:** {report['observations'][0]['claim']}",
-             f"  Evidence: `{report['evidence'][0]['path']}` (SHA-256 `{report['evidence'][0]['sha256']}`).",
-             "", "## Limitations", ""]
+             f"- Policy result: {report['authorization']['reason']}", "", "## Methodology", ""]
+    lines.extend(f"- `{item['tool']}` (low impact, passive profile; five-second adapter timeout)."
+                 for item in report["methodology"])
+    lines.extend(["", "## Assets assessed", "", f"- `{report['assets'][0]['url']}`.",
+                  "", "## Findings", ""])
+    if report["findings"]:
+        for finding in report["findings"]:
+            lines.extend([f"- **{finding['classification']}: {finding['title']}** — {finding['claim']}",
+                          f"  Verify: {finding['verification']}"])
+    else:
+        lines.append("No potential configuration issues were inferred by the selected checks.")
+    lines.extend(["", "## Observations", ""])
+    for observation in report["observations"]:
+        lines.append(f"- **{observation['classification']}:** {observation['claim']}")
+        if observation.get("evidence"):
+            evidence_ref = observation["evidence"]
+            lines.append(f"  Evidence: `{evidence_ref['path']}` (SHA-256 `{evidence_ref['sha256']}`).")
+    lines.extend(["", "## Limitations", ""])
     lines.extend(f"- {item}" for item in report["limitations"])
-    lines.extend(["", "## Tool and model manifest", "", "- Tool: `inspect_http_headers` (KRONOS native adapter).",
-                  "- No model was used to create this report.", ""])
+    lines.extend(["", "## Tool and model manifest", ""])
+    lines.extend(f"- Tool: `{item['name']}` ({item['version']})." for item in report["tool_manifest"])
+    lines.extend(["- No model was used to create this report.", ""])
     return "\n".join(lines)
 
 
@@ -52,13 +122,16 @@ def run_passive_assessment(*, assessment_id, target, url, objective,
                            scope_path=None, root=None, role="general"):
     runtime = HarnessRuntime(root=root, scope_path=scope_path)
     session = runtime.create_session(assessment_id, objective, target=target, role=role)
-    task = runtime.create_task(session["session_id"], max_steps=2,
-                               state={"workflow": "passive-http-headers", "url": url})
-    result = runtime.execute_tool(session["session_id"], "inspect_http_headers", {"url": url},
-                                  task_id=task["task_id"])
+    selected = runtime.available_tools(session["session_id"], url, profile="web_baseline")
+    task = runtime.create_task(session["session_id"], max_steps=len(selected) + 1,
+                               state={"workflow": "web_baseline", "url": url,
+                                      "selected_tools": [item["name"] for item in selected]})
+    profile_result = runtime.execute_profile(session["session_id"], url,
+                                             profile="web_baseline", task_id=task["task_id"])
     runtime.sessions.advance_task(task["task_id"], status="completed",
-                                  state={"evidence": result["evidence"]})
-    report = build_passive_report(result, assessment_id=assessment_id,
+                                  state={"evidence": [item["evidence"] for item in profile_result["results"]
+                                                       if item.get("status") == "completed"]})
+    report = build_passive_report(profile_result, assessment_id=assessment_id,
                                   target=target, objective=objective)
     safe_id = re.sub(r"[^A-Za-z0-9_.-]+", "_", assessment_id)[:64] or "assessment"
     reports = runtime.root / "reports"

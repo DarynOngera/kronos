@@ -54,6 +54,8 @@ Initial tools:
 
 - `search_archive`: local read-only lexical/identifier retrieval; no target required.
 - `inspect_http_headers`: one HTTP `HEAD` request to an explicitly authorized HTTP(S) target; redirects are not followed; response headers and status are evidence. It is classified passive/low impact and uses a short timeout.
+- `inspect_cors`: one HTTP `OPTIONS` request with a fixed KRONOS probe origin; redirects are not followed. It records CORS response headers without sending application data.
+- `inspect_tls`: for HTTPS targets only, one verified TLS handshake that records negotiated protocol, cipher and certificate metadata.
 
 No agent tool can execute arbitrary shell commands or pass model-generated command text to a process.
 
@@ -69,7 +71,7 @@ The initial local state uses SQLite under `state/kronos.db`; the append-only eve
 
 ## First lab workflow
 
-The first workflow is passive HTTP header inspection against an assessment target configured for a local vulnerable lab. It sends one bounded request and records response metadata. It does not attempt authentication, mutate data, fuzz inputs, exploit vulnerabilities or follow redirects. The repository ships an example lab scope file, but the live default remains unconfigured and disabled. Operators must deliberately copy/edit scope configuration before a request is allowed.
+The first workflow is a target-selected passive web baseline against an assessment target configured for a local lab. HTTP targets receive header and CORS checks; HTTPS also receives TLS inspection. It does not attempt authentication, mutate data, fuzz inputs, exploit vulnerabilities or follow redirects. Missing security headers, cookie flags and unsafe CORS behavior are reported as inferred items for manual validation, not confirmed vulnerabilities. The repository ships an example lab scope file, but the live default remains unconfigured and disabled. Operators must deliberately copy/edit scope configuration before a request is allowed.
 
 ## Test contract
 

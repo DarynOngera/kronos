@@ -97,6 +97,16 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(result["text"], "answer")
         self.assertEqual(runtime.sessions.messages(session["session_id"])[-1]["role"], "assistant")
 
+    def test_tool_profile_selects_checks_from_target_scheme(self):
+        runtime = HarnessRuntime(root=self.root, scope_path=self.write_scope())
+        session = runtime.create_session("lab-1", "inspect web target", target="localhost")
+        http_tools = {item["name"] for item in runtime.available_tools(
+            session["session_id"], "http://localhost:8080/")}
+        https_tools = {item["name"] for item in runtime.available_tools(
+            session["session_id"], "https://localhost:8443/")}
+        self.assertEqual(http_tools, {"inspect_http_headers", "inspect_cors"})
+        self.assertEqual(https_tools, {"inspect_http_headers", "inspect_cors", "inspect_tls"})
+
     def test_policy_rejects_unconfigured_or_wrong_assessment(self):
         path = self.write_scope(authorization="UNCONFIGURED")
         policy = PolicyEngine(path)
@@ -167,8 +177,10 @@ class HarnessTests(unittest.TestCase):
                 pass
 
         class Opener:
+            def __init__(self):
+                self.methods = []
             def open(self, request, timeout):
-                self.request = request
+                self.methods.append(request.get_method())
                 self.timeout = timeout
                 return Response()
 
@@ -179,9 +191,13 @@ class HarnessTests(unittest.TestCase):
                 assessment_id="lab-1", target="localhost",
                 url="http://localhost:8080/", objective="Inspect local headers",
                 scope_path=scope, root=self.root)
-        self.assertEqual(result["report"]["assets"][0]["status"], 200)
-        self.assertEqual(result["report"]["findings"], [])
-        self.assertTrue(Path(result["report"]["evidence"][0]["path"]).is_file())
+        self.assertEqual(result["report"]["assets"][0]["url"], "http://localhost:8080/")
+        self.assertEqual(opener.methods, ["HEAD", "OPTIONS"])
+        self.assertGreater(len(result["report"]["findings"]), 0)
+        self.assertTrue(all(item["classification"] == "Inferred"
+                            for item in result["report"]["findings"]))
+        self.assertEqual(len(result["report"]["evidence"]), 2)
+        self.assertTrue(all(Path(item["path"]).is_file() for item in result["report"]["evidence"]))
         self.assertTrue(Path(result["json_report"]).is_file())
         self.assertTrue(Path(result["markdown_report"]).is_file())
         self.assertEqual(opener.timeout, 5)

@@ -1,10 +1,12 @@
 # KRONOS local security research
 
-KRONOS is a local security-intelligence and assessment harness. It combines a
-provenance-preserving archive, SQLite FTS5 retrieval, evidence ingestion, and
-local Ollama inference. It does not run scans or execute model-generated
-commands. Its initial harness can run one explicitly scoped passive HTTP header
-request; it does not perform active vulnerability testing.
+KRONOS is a local security-intelligence and penetration-testing harness. It
+combines a provenance-preserving archive, SQLite FTS5 retrieval, evidence
+ingestion, local Ollama inference, and a native tool runtime. Its goal is to
+conduct authorized vulnerability testing through registered, scope-enforced
+adapters; it never executes model-generated shell commands. The current web
+profile performs passive configuration checks. Active vulnerability tests are
+not implemented yet and remain disabled by default.
 
 ## Requirements
 
@@ -146,11 +148,14 @@ The archive's own operation and provenance guidance is in
 ## Native harness and local lab workflow
 
 KRONOS owns sessions, model routing, registered tools, scope checks, approvals,
-events and evidence. The first native tool set contains local archive search
-and a passive HTTP header check. The latter sends one `HEAD` request, does not
-follow redirects and has a five-second timeout. It does not test for
-vulnerabilities or mutate the target. Network execution has one concurrent
-request and a persistent per-target rate limit. See
+events and evidence. The `web_baseline` profile selects tools from the target
+URL: HTTP targets get response-header and CORS checks; HTTPS targets also get
+verified TLS certificate and protocol inspection. Header and CORS checks each
+send one `HEAD` or `OPTIONS` request, do not follow redirects, and use a
+five-second timeout. The report may flag missing headers or risky CORS patterns
+as `Inferred`; it does not claim exploitability. Network execution has one
+concurrent request and a persistent per-target rate limit. The local archive
+search tool is also available to the runtime. See
 [the harness contract](docs/V2_HARNESS_SPEC.md).
 
 Scope remains disabled in `config/scope.json`. For a deliberately local lab,

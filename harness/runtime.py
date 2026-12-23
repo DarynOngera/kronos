@@ -11,6 +11,7 @@ from harness.executor import ExecutionLimiter
 from harness.evidence import EvidenceStore
 from harness.model_router import ModelRouter
 from harness.policy import PolicyEngine
+from harness.policy import PolicyDenied
 from harness.providers import OllamaProvider, ProviderRegistry
 from harness.sessions import SessionStore
 from harness.tool_registry import ToolRegistry, validate_schema
@@ -112,6 +113,7 @@ class HarnessRuntime:
                              session_id=session_id, task_id=task_id,
                              payload={"tool": name, "reason": str(exc)})
             raise
+
         self.events.emit("tool.started", assessment_id=session["assessment_id"],
                          session_id=session_id, task_id=task_id,
                          payload={"tool": name, "target": session["target"],
@@ -149,6 +151,28 @@ class HarnessRuntime:
                              session_id=session_id, task_id=task_id,
                              payload={"tool": name, "error": str(exc)})
             raise
+
+    def available_tools(self, session_id, target_url, *, profile="web_baseline"):
+        session = self.sessions.get(session_id)
+        if session["status"] != "active":
+            raise RuntimeError(f"Session is not active: {session['status']}")
+        return [{"name": tool.name, "description": tool.description,
+                 "impact": tool.impact, "profile": tool.profile}
+                for tool in self.tools.select_for_target(profile, target_url)]
+
+    def execute_profile(self, session_id, target_url, *, profile="web_baseline", task_id=None):
+        selected = self.tools.select_for_target(profile, target_url)
+        results = []
+        for tool in selected:
+            try:
+                results.append(self.execute_tool(session_id, tool.name,
+                                                 {"url": target_url}, task_id=task_id))
+            except PolicyDenied:
+                raise
+            except Exception as exc:
+                results.append({"tool": tool.name, "status": "failed", "error": str(exc)})
+        return {"profile": profile, "target_url": target_url,
+                "selected_tools": [tool.name for tool in selected], "results": results}
 
     def cancel_session(self, session_id):
         session = self.sessions.get(session_id)

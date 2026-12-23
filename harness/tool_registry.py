@@ -14,6 +14,7 @@ class Tool:
     profile: str = "passive"
     timeout_seconds: float = 10.0
     scope_required: bool = True
+    target_schemes: tuple = ()
 
 
 def validate_schema(value, schema, path="arguments"):
@@ -55,6 +56,7 @@ def validate_schema(value, schema, path="arguments"):
 class ToolRegistry:
     def __init__(self):
         self._tools = {}
+        self._profiles = {}
 
     def register(self, tool):
         if not isinstance(tool, Tool):
@@ -74,3 +76,26 @@ class ToolRegistry:
     def schemas(self):
         return [{"name": item.name, "description": item.description, "parameters": item.schema}
                 for item in self._tools.values()]
+
+    def register_profile(self, name, tool_names):
+        if not name or name in self._profiles:
+            raise ValueError(f"Assessment profile already exists or has an empty name: {name}")
+        names = tuple(tool_names)
+        if not names or any(tool_name not in self._tools for tool_name in names):
+            raise ValueError("Assessment profile references an unknown or empty tool set")
+        self._profiles[name] = names
+
+    def select_for_target(self, profile, target_url):
+        from urllib.parse import urlsplit
+        try:
+            names = self._profiles[profile]
+        except KeyError as exc:
+            raise KeyError(f"Unknown KRONOS assessment profile: {profile}") from exc
+        parsed = urlsplit(target_url)
+        if not parsed.scheme or not parsed.hostname:
+            raise ValueError("Target URL must include a supported scheme and host")
+        selected = [self._tools[name] for name in names
+                    if not self._tools[name].target_schemes or parsed.scheme in self._tools[name].target_schemes]
+        if not selected:
+            raise ValueError(f"No tools in profile {profile!r} support {parsed.scheme!r}")
+        return selected
